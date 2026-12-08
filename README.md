@@ -15,3 +15,5 @@ Personal research website of Syed Anas Nisar (Texas A&M University). Static site
 - Project figures: add images to `assets/figures/` and set each project's `image`.
 - Headshot: add `assets/photo.jpg` and follow the comment in `index.html`.
 - Logos are in `assets/logos/`.
+
+After editing `data.js`, `main.js` or `style.css`, bump the `?v=` number on their links in the three HTML files so browsers load the new version right away.
