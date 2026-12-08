@@ -9,6 +9,7 @@ const NAV = [
   { label: "About", href: "index.html#about", key: "about" },
   { label: "Projects", href: "projects.html", key: "projects" },
   { label: "Publications", href: "publications.html", key: "publications" },
+  { label: "Gallery", href: "gallery.html", key: "gallery" },
   { label: "Contact", href: "index.html#contact", key: "contact" },
 ];
 $("#site-header").innerHTML = `
@@ -97,21 +98,6 @@ if (page === "home") {
       <figcaption><b>${esc(m.title)}</b><span>${esc(m.source)}</span></figcaption>
     </figure>`).join("");
 
-  $("#gallery").innerHTML = GALLERY.map((g, i) => `
-    <button class="gallery-item" data-i="${i}" aria-label="Open photo: ${esc(g.caption)}">
-      <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">
-      <span>${esc(g.caption)}</span>
-    </button>`).join("");
-  const lb = $("#lightbox");
-  document.querySelectorAll(".gallery-item").forEach((b) => (b.onclick = () => {
-    const g = GALLERY[b.dataset.i];
-    lb.querySelector("img").src = g.src;
-    lb.querySelector("img").alt = g.caption;
-    lb.querySelector("figcaption").textContent = g.caption;
-    lb.showModal();
-  }));
-  lb.querySelector(".lb-close").onclick = () => lb.close();
-  lb.onclick = (e) => { if (e.target === lb) lb.close(); };
 
   $("#about-text").innerHTML = ABOUT.map((p) => `<p>${esc(p)}</p>`).join("");
   $("#skills").innerHTML = SKILLS.map((g) => `
@@ -205,6 +191,25 @@ if (page === "publications") {
       </ol>
     </section>`).join("");
   $("#talk-list").innerHTML = TALKS.map((t) => `<li>${esc(t)}</li>`).join("");
+}
+
+/* ---------- gallery ---------- */
+if (page === "gallery") {
+  $("#gallery").innerHTML = GALLERY.map((g, i) => `
+    <button class="gallery-item" data-i="${i}" aria-label="Open photo: ${esc(g.caption)}">
+      <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">
+      <span>${esc(g.caption)}</span>
+    </button>`).join("");
+  const lb = $("#lightbox");
+  document.querySelectorAll(".gallery-item").forEach((b) => (b.onclick = () => {
+    const g = GALLERY[b.dataset.i];
+    lb.querySelector("img").src = g.src;
+    lb.querySelector("img").alt = g.caption;
+    lb.querySelector("figcaption").textContent = g.caption;
+    lb.showModal();
+  }));
+  lb.querySelector(".lb-close").onclick = () => lb.close();
+  lb.onclick = (e) => { if (e.target === lb) lb.close(); };
 }
 
 /* ---------- figure switcher ---------- */

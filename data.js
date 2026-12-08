@@ -114,7 +114,10 @@ const PROJECTS = [
     ],
     stack: ["Python", "NumPy", "FEM", "PINN", "Slurm"],
     links: [],
-    image: { src: "assets/figures/lung-stiffness-3d.jpg", caption: "3D render of a regional lung stiffness map over the airway tree (red = stiffer tissue)" },
+    image: [
+      { src: "assets/figures/lung-stiffness-maps.jpg", caption: "Relative stiffness maps: (a) patient-specific surrogate (planted truth, recovered with exact and registered motion, null control); (b) real exhale–inhale CT pair" },
+      { src: "assets/figures/lung-stiffness-pinn.jpg", caption: "Real patient CT with lung domain, planted stiffness, and the weak-form PINN recovery (corr. 0.992)" },
+    ],
   },
   {
     title: "Learn-to-Target: PINN-Accelerated, RL-Optimized Aerosol Delivery",
@@ -131,7 +134,7 @@ const PROJECTS = [
     stack: ["JAX", "TensorFlow", "ANSYS Fluent", "OpenFOAM", "SAC"],
     links: [],
     image: [
-      { src: "assets/figures/aerosol-tracker.jpg", caption: "ParaView render of the JAX particle tracker: an aerosol bolus (coloured by speed) splitting at the carina, Re 1500, 10 µm" },
+      // G0–G6 animation: added once the render is fixed
       { src: "assets/figures/aerosol-targeting.jpg", caption: "Gradient-based targeting: particle paths at the starting breath (73% to target branch) vs the optimised breath (98%)" },
     ],   // e.g. "assets/figures/my-figure.png"
   },
