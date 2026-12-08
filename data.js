@@ -114,7 +114,7 @@ const PROJECTS = [
     ],
     stack: ["Python", "NumPy", "FEM", "PINN", "Slurm"],
     links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
+    image: { src: "assets/figures/lung-stiffness-3d.jpg", caption: "3D render of a regional lung stiffness map over the airway tree (red = stiffer tissue)" },
   },
   {
     title: "Learn-to-Target: PINN-Accelerated, RL-Optimized Aerosol Delivery",
@@ -130,7 +130,10 @@ const PROJECTS = [
     ],
     stack: ["JAX", "TensorFlow", "ANSYS Fluent", "OpenFOAM", "SAC"],
     links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
+    image: [
+      { src: "assets/figures/aerosol-tracker.jpg", caption: "ParaView render of the JAX particle tracker: an aerosol bolus (coloured by speed) splitting at the carina, Re 1500, 10 µm" },
+      { src: "assets/figures/aerosol-targeting.jpg", caption: "Gradient-based targeting: particle paths at the starting breath (73% to target branch) vs the optimised breath (98%)" },
+    ],   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "VASM: Annotation-Protocol-Aware Pulmonary Embolism Segmentation",

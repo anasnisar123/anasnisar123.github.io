@@ -148,8 +148,13 @@ if (page === "home") {
 
 /* ---------- projects ---------- */
 function projectCard(p, i, compact = false) {
-  const fig = p.image
-    ? `<img src="${esc(p.image)}" alt="Figure: ${esc(p.title)}" loading="lazy">`
+  const imgs = (Array.isArray(p.image) ? p.image : p.image ? [p.image] : []).map((f) => (typeof f === "string" ? { src: f, caption: "" } : f));
+  const fig = imgs.length
+    ? `<figure class="fig-slides" data-n="${imgs.length}">
+        ${imgs.map((f, k) => `<img src="${esc(f.src)}" alt="${esc(f.caption || "Figure: " + p.title)}" loading="lazy" ${k ? "hidden" : ""}>`).join("")}
+        ${imgs.length > 1 ? `<div class="fig-dots">${imgs.map((_, k) => `<button aria-label="Show figure ${k + 1}" class="${k ? "" : "on"}" data-k="${k}"></button>`).join("")}</div>` : ""}
+        ${compact ? "" : `<figcaption>${imgs.map((f, k) => `<span ${k ? "hidden" : ""}>${esc(f.caption)}</span>`).join("")}</figcaption>`}
+      </figure>`
     : `<div class="fig-placeholder"><span>Figure coming soon</span></div>`;
   return `
     <article class="project ${compact ? "compact" : ""}" data-tags="${esc(p.tags.join("|"))}">
@@ -201,6 +206,16 @@ if (page === "publications") {
     </section>`).join("");
   $("#talk-list").innerHTML = TALKS.map((t) => `<li>${esc(t)}</li>`).join("");
 }
+
+/* ---------- figure switcher ---------- */
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".fig-dots button");
+  if (!b) return;
+  const fig = b.closest(".fig-slides"), k = +b.dataset.k;
+  fig.querySelectorAll("img").forEach((im, i) => (im.hidden = i !== k));
+  fig.querySelectorAll("figcaption span").forEach((s, i) => (s.hidden = i !== k));
+  fig.querySelectorAll(".fig-dots button").forEach((d, i) => d.classList.toggle("on", i === k));
+});
 
 /* ---------- reveal on scroll ---------- */
 const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), { threshold: 0.06 });
