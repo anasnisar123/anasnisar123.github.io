@@ -9,14 +9,37 @@ const PROFILE = {
   affiliation: "Texas A&M University · Advisor: Prof. Debjyoti Banerjee",
   tagline:
     "I build physics-based and AI-driven digital twins of the human lung, from CT-derived tissue stiffness to airflow, aerosol delivery and ventilator management.",
-  links: [
-    { label: "Email", url: "mailto:anas_nisar@tamu.edu" },
-    { label: "GitHub", url: "https://github.com/anasnisar123" },
-    { label: "LinkedIn", url: "#" },        // TODO: add your LinkedIn URL
-    { label: "Google Scholar", url: "#" },  // TODO: add your Scholar URL
-    { label: "CV", url: "#" },              // TODO: link a PDF of your CV
-  ],
 };
+
+// Contact section. Leave a value as "" to hide that entry on the site.
+const CONTACT = {
+  email: "anas_nisar@tamu.edu",
+  phone: "",          // TODO e.g. "+1 (979) 000-0000"
+  linkedin: "",       // TODO full URL
+  scholar: "",        // TODO full Google Scholar URL
+  cv: "",             // TODO put your CV at assets/cv.pdf and write "assets/cv.pdf"
+  github: "https://github.com/anasnisar123",
+  location: "College Station, Texas, USA",
+};
+
+// Logo strip on the home page
+const AFFILIATIONS = [
+  {
+    group: "Education",
+    items: [
+      { name: "Texas A&M University", note: "Ph.D., Mechanical Engineering", logo: "assets/logos/tamu.png", url: "https://www.tamu.edu" },
+      { name: "NED University of Engineering & Technology", note: "Karachi, Pakistan", logo: "assets/logos/ned.png", url: "https://www.neduet.edu.pk" },
+    ],
+  },
+  {
+    group: "Programs & Funding",
+    items: [
+      { name: "NSF I-Corps", note: "Innovation Corps", logo: "assets/logos/nsf.png", url: "https://www.nsf.gov/funding/initiatives/i-corps" },
+      { name: "NSF Accel-Corps", note: "Accelerating research translation", logo: "assets/logos/nsf.png", url: "https://www.nsf.gov/funding/opportunities/accel-corps-accelerating-research-translation-through-entrepreneurial" },
+      { name: "TEES", note: "Texas A&M Engineering Experiment Station", logo: "assets/logos/tees.png", url: "https://tees.tamu.edu" },
+    ],
+  },
+];
 
 const ABOUT = [
   "My Ph.D. research asks how a patient-specific digital twin of the respiratory system could make mechanical ventilation safer. Ventilators are tuned with global measurements of resistance and compliance, but injured lungs are heterogeneous: collapsed, fluid-filled and over-distended regions sit side by side.",
@@ -30,7 +53,7 @@ const SKILLS = [
   { group: "Computing", items: ["Python", "Slurm / HPC", "ParaView", "Git"] },
 ];
 
-// tags drive the filter buttons
+// tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
 const PROJECTS = [
   {
     title: "Regional Lung Stiffness from Paired CT",
@@ -46,6 +69,7 @@ const PROJECTS = [
     ],
     stack: ["Python", "NumPy", "FEM", "PINN", "Slurm"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Learn-to-Target: PINN-Accelerated, RL-Optimized Aerosol Delivery",
@@ -61,6 +85,7 @@ const PROJECTS = [
     ],
     stack: ["JAX", "TensorFlow", "ANSYS Fluent", "OpenFOAM", "SAC"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "VASM: Annotation-Protocol-Aware Pulmonary Embolism Segmentation",
@@ -76,6 +101,7 @@ const PROJECTS = [
     ],
     stack: ["PyTorch", "3D U-Net / Swin", "Slurm"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Digital Twin of the Human Lung: Whole-Lung RC Model",
@@ -91,6 +117,7 @@ const PROJECTS = [
     ],
     stack: ["ANSYS Fluent FSI", "Python", "RC networks"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Impedance Framework for Phase-Resolved Ventilation Heterogeneity",
@@ -105,6 +132,7 @@ const PROJECTS = [
     ],
     stack: ["ANSYS Fluent FSI", "Python"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Pendelluft: Physiology, Monitoring and Ventilatory Management",
@@ -119,6 +147,7 @@ const PROJECTS = [
     ],
     stack: ["Literature review", "Analytical modelling"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Nanofluid Corrosion: Passivation of Aluminum",
@@ -130,6 +159,7 @@ const PROJECTS = [
     highlights: ["Electrochemical corrosion testing", "Surface characterization"],
     stack: ["Electrochemistry", "SEM"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Microbiologically Influenced Corrosion: SEM Imaging",
@@ -141,6 +171,7 @@ const PROJECTS = [
     highlights: ["Large-area SEM mosaics", "Quantitative image analysis"],
     stack: ["SEM", "Fiji / ImageJ", "BigStitcher"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Aortic Compliance (Capacitance) Expression",
@@ -152,17 +183,40 @@ const PROJECTS = [
     highlights: ["FSI of the ascending aorta", "Analytical capacitance model"],
     stack: ["ANSYS FSI", "Analytical modelling"],
     links: [],
+    image: "",   // e.g. "assets/figures/my-figure.png"
   },
 ];
 
+// Draft list from your manuscript folders. Replace with your final list.
+// Each group renders as its own heading on the Publications page.
 const PUBLICATIONS = [
-  { year: "Submitted", text: "S. A. Nisar, D. Banerjee, J. Tao. Registration Accuracy Required for Regional Lung Stiffness Estimation from Paired CT-Scans. Computers in Biology and Medicine." },
-  { year: "2025", text: "S. A. Nisar, R. Arulkumar, B. Jones, S. Shafiee, D. Banerjee. Enhanced Passivation of Aluminum via Cooperative Effects of Silica Nanoparticles and SDBS in Chloride Environments. AOJE." },
-  { year: "2024", text: "S. A. Nisar et al. Aortic capacitance expression (AOJE-24-1136)." },
-  { year: "In prep.", text: "S. A. Nisar, R. Arulkumar, D. Banerjee. Impedance-Based Framework for Quantifying Phase-Resolved Ventilation Heterogeneity in Airway Networks." },
-  { year: "In prep.", text: "S. A. Nisar, A. Zainab, D. Banerjee. Recent Advances in Pendelluft Physiology, Monitoring, and Ventilatory Management." },
-  { year: "Chapter", text: "Digital Twin and AI-CFD for the Lungs (book chapter)." },
-  { year: "Chapter", text: "NSF I-Corps and Accel-Corps: lessons from customer discovery (book chapter)." },
+  {
+    group: "Journal articles",
+    items: [
+      { year: "2025", text: "S. A. Nisar, R. Arulkumar, B. Jones, S. Shafiee, D. Banerjee. Enhanced Passivation of Aluminum via Cooperative Effects of Silica Nanoparticles and SDBS in Chloride Environments.", venue: "AOJE", url: "" },
+      { year: "2024", text: "S. A. Nisar et al. Aortic capacitance expression (AOJE-24-1136).", venue: "AOJE", url: "" },
+    ],
+  },
+  {
+    group: "Under review",
+    items: [
+      { year: "2026", text: "S. A. Nisar, D. Banerjee, J. Tao. Registration Accuracy Required for Regional Lung Stiffness Estimation from Paired CT-Scans.", venue: "Computers in Biology and Medicine", url: "" },
+    ],
+  },
+  {
+    group: "In preparation",
+    items: [
+      { year: "", text: "S. A. Nisar, R. Arulkumar, D. Banerjee. Impedance-Based Framework for Quantifying Phase-Resolved Ventilation Heterogeneity in Airway Networks.", venue: "", url: "" },
+      { year: "", text: "S. A. Nisar, A. Zainab, D. Banerjee. Recent Advances in Pendelluft Physiology, Monitoring, and Ventilatory Management.", venue: "", url: "" },
+    ],
+  },
+  {
+    group: "Book chapters",
+    items: [
+      { year: "", text: "Digital Twin and AI-CFD for the Lungs.", venue: "", url: "" },
+      { year: "", text: "NSF I-Corps and Accel-Corps: lessons from customer discovery.", venue: "", url: "" },
+    ],
+  },
 ];
 
 const TALKS = [

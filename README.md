@@ -1,6 +1,17 @@
 # anasnisar123.github.io
 
-Personal research portfolio of Syed Anas Nisar (Texas A&M University).
+Personal research website of Syed Anas Nisar (Texas A&M University). Static site, no build step.
 
-Static site, no build step. To update projects, publications, talks or links, edit `data.js`.
-Empty links (`"#"`) are hidden automatically.
+| page | file |
+|---|---|
+| Home (hero, About, affiliations, featured projects, Contact) | `index.html` |
+| Projects | `projects.html` |
+| Publications | `publications.html` |
+
+**All content lives in `data.js`**: profile, contact details, affiliations, projects, publications and talks.
+
+- Contact: fill `phone`, `linkedin`, `scholar`, `cv` in `CONTACT`. Empty values are hidden.
+- CV: add `assets/cv.pdf` and set `cv: "assets/cv.pdf"`.
+- Project figures: add images to `assets/figures/` and set each project's `image`.
+- Headshot: add `assets/photo.jpg` and follow the comment in `index.html`.
+- Logos are in `assets/logos/`.
