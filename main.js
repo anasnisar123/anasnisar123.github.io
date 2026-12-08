@@ -74,6 +74,44 @@ if (page === "home") {
   $("#hero-name").textContent = PROFILE.name;
   $("#hero-affil").textContent = PROFILE.affiliation;
   $("#hero-tagline").textContent = PROFILE.tagline;
+  if (CONTACT.photo) $("#hero-photo").innerHTML = `<img src="${esc(CONTACT.photo)}" alt="Portrait of ${esc(PROFILE.name)}">`;
+
+  $("#honors-list").innerHTML = HONORS.map((h) => `
+    <article class="honor reveal">
+      ${h.logo ? `<div class="honor-logo"><img src="${esc(h.logo)}" alt="" loading="lazy"></div>` : h.image ? `<img class="honor-img" src="${esc(h.image)}" alt="${esc(h.title)}" loading="lazy">` : `<div class="honor-icon" aria-hidden="true">★</div>`}
+      <div>
+        <p class="honor-org">${esc(h.org)}${h.year ? " · " + esc(h.year) : ""}</p>
+        <h3>${esc(h.title)}</h3>
+        <p>${esc(h.text)}</p>
+        ${h.url ? `<a class="link-arrow" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.linkLabel || "Learn more")} →</a>` : ""}
+      </div>
+    </article>`).join("");
+
+  $("#media-list").innerHTML = MEDIA.map((m) => `
+    <figure class="video reveal">
+      <div class="video-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/${esc(m.youtube)}" title="${esc(m.title)}" loading="lazy"
+          allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      </div>
+      <figcaption><b>${esc(m.title)}</b><span>${esc(m.source)}</span></figcaption>
+    </figure>`).join("");
+
+  $("#gallery").innerHTML = GALLERY.map((g, i) => `
+    <button class="gallery-item" data-i="${i}" aria-label="Open photo: ${esc(g.caption)}">
+      <img src="${esc(g.src)}" alt="${esc(g.caption)}" loading="lazy">
+      <span>${esc(g.caption)}</span>
+    </button>`).join("");
+  const lb = $("#lightbox");
+  document.querySelectorAll(".gallery-item").forEach((b) => (b.onclick = () => {
+    const g = GALLERY[b.dataset.i];
+    lb.querySelector("img").src = g.src;
+    lb.querySelector("img").alt = g.caption;
+    lb.querySelector("figcaption").textContent = g.caption;
+    lb.showModal();
+  }));
+  lb.querySelector(".lb-close").onclick = () => lb.close();
+  lb.onclick = (e) => { if (e.target === lb) lb.close(); };
 
   $("#about-text").innerHTML = ABOUT.map((p) => `<p>${esc(p)}</p>`).join("");
   $("#skills").innerHTML = SKILLS.map((g) => `

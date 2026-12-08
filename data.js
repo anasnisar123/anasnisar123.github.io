@@ -20,7 +20,51 @@ const CONTACT = {
   cv: "",             // TODO put your CV at assets/cv.pdf and write "assets/cv.pdf"
   github: "https://github.com/anasnisar123",
   location: "College Station, Texas, USA",
+  photo: "assets/photos/headshot.jpg",
 };
+
+// Honors & recognition (home page)
+const HONORS = [
+  {
+    title: "Dissertation Fellowship, 2026–2027 (Round 1)",
+    org: "Texas A&M Graduate and Professional School",
+    year: "2026",
+    text: "Awarded for dissertation research on patient-specific digital twins of the respiratory system that turn high-fidelity simulations into reduced-order models for real-time ventilator decision support.",
+    image: "assets/photos/fellowship-banner.jpg",
+    url: "https://grad.tamu.edu/funding/dissertation-fellowships/2026-2027-dissertation-fellowship-awardees.html",
+    linkLabel: "Read the announcement",
+  },
+  {
+    title: "Entrepreneurial Lead, NSF I-Corps",
+    org: "National Science Foundation",
+    year: "",
+    logo: "assets/logos/nsf.png",
+    text: "Led customer discovery with clinicians and healthcare stakeholders to shape the clinical use and commercialization strategy of the lung digital-twin technology.",
+    image: "",
+    url: "https://www.linkedin.com/feed/update/urn:li:activity:7435895780613193728",
+    linkLabel: "See the LinkedIn post",
+  },
+];
+
+// Videos and media (home page). youtube = the video id from the URL
+const MEDIA = [
+  {
+    title: "Innovation to Commercialization: Success through NSF I-Corps",
+    source: "Texas A&M Engineering · YouTube",
+    youtube: "5vQjhfVHnos",
+  },
+];
+
+// Photo gallery (home page)
+const GALLERY = [
+  { src: "assets/photos/poster-2026.jpg", caption: "Poster: Physics-based digital twin of human lungs for smart ventilator management" },
+  { src: "assets/photos/fedsm-2026.jpg", caption: "ASME FEDSM / SHTC Conference, 2026" },
+  { src: "assets/photos/astfe-2025.jpg", caption: "10th Thermal and Fluids Engineering Conference (ASTFE), Washington, DC, 2025" },
+  { src: "assets/photos/techconnect.jpg", caption: "TechConnect World Innovation Conference, 2025" },
+  { src: "assets/photos/new-ventures.jpg", caption: "Texas A&M New Ventures Competition" },
+  { src: "assets/photos/mdm-east.jpg", caption: "MD&M East medical device conference" },
+  { src: "assets/photos/tamu.jpg", caption: "Texas A&M University" },
+];
 
 // Logo strip on the home page
 const AFFILIATIONS = [
@@ -44,6 +88,7 @@ const AFFILIATIONS = [
 const ABOUT = [
   "My Ph.D. research asks how a patient-specific digital twin of the respiratory system could make mechanical ventilation safer. Ventilators are tuned with global measurements of resistance and compliance, but injured lungs are heterogeneous: collapsed, fluid-filled and over-distended regions sit side by side.",
   "To capture that, I combine high-fidelity fluid–structure interaction (FSI) simulations of CT-derived airways with reduced-order impedance models, inverse mechanics on paired CT scans, physics-informed neural networks, reinforcement learning and deep-learning segmentation. Most of my heavy computation runs on the Texas A&M HPRC clusters (Grace, FASTER).",
+  "I am a 2026–2027 Texas A&M Dissertation Fellow, and as Entrepreneurial Lead in the NSF I-Corps program I worked with clinicians and healthcare stakeholders to shape how this technology could reach the bedside.",
 ];
 
 const SKILLS = [

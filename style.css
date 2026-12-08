@@ -75,7 +75,7 @@ h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.2; }
   box-shadow: 0 30px 60px -25px rgba(80, 0, 0, .55); border: 8px solid #fff;
 }
 .hero-photo span { color: rgba(255, 255, 255, .9); font: 700 6rem var(--serif); }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .scroll-cue {
   position: absolute; bottom: 28px; left: 50%; translate: -50% 0; width: 44px; height: 44px; border-radius: 50%;
   display: grid; place-items: center; text-decoration: none; color: var(--maroon); border: 1px solid var(--line); background: #fff;
@@ -122,6 +122,48 @@ h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.2; }
 .logo-card img { height: 72px; width: auto; max-width: 100%; object-fit: contain; }
 .logo-card b { display: block; color: var(--ink); font-size: .9rem; line-height: 1.3; }
 .logo-card small { color: var(--muted); font-size: .78rem; line-height: 1.3; display: block; margin-top: 4px; }
+
+/* honors */
+.honors { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; }
+.honor { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.honor > div { padding: 24px 26px 26px; }
+.honor-img { width: 100%; aspect-ratio: 800 / 216; object-fit: cover; border-bottom: 1px solid var(--line); }
+.honor-icon { height: 100%; max-height: 120px; min-height: 90px; display: grid; place-items: center; font-size: 2.2rem; color: #fff; background: linear-gradient(135deg, var(--maroon), #2a0000); }
+.honor-org { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--maroon); font-weight: 600; }
+.honor h3 { margin: 0 0 10px; font-size: 1.35rem; }
+.honor p { margin: 0 0 14px; }
+
+.honor-logo { height: 140px; display: grid; place-items: center; background: var(--bg-alt); border-bottom: 1px solid var(--line); }
+.honor-logo img { height: 104px; width: auto; }
+
+/* media */
+.media-list { display: grid; grid-template-columns: minmax(0, 860px); justify-content: center; gap: 32px; }
+.video { margin: 0; }
+.video-frame { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); background: #000; }
+.video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video figcaption { margin-top: 14px; display: flex; flex-direction: column; }
+.video figcaption b { color: var(--ink); font-family: var(--serif); font-size: 1.15rem; }
+.video figcaption span { color: var(--muted); font-size: .9rem; }
+
+/* gallery */
+.gallery { columns: 3 280px; column-gap: 18px; }
+.gallery-item {
+  display: block; width: 100%; margin: 0 0 18px; padding: 0; border: 0; cursor: zoom-in; break-inside: avoid;
+  position: relative; border-radius: var(--radius); overflow: hidden; background: #ddd; font: inherit; text-align: left;
+}
+.gallery-item img { width: 100%; height: auto; transition: transform .5s ease; }
+.gallery-item span {
+  position: absolute; inset: auto 0 0 0; padding: 36px 16px 14px; color: #fff; font-size: .88rem; line-height: 1.4;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .75)); opacity: 0; transition: opacity .3s;
+}
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-item:hover span, .gallery-item:focus-visible span { opacity: 1; }
+.lightbox { border: 0; padding: 0; background: transparent; max-width: min(92vw, 1000px); max-height: 92vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(10, 10, 12, .88); }
+.lightbox figure { margin: 0; }
+.lightbox img { max-height: 82vh; width: auto; margin: 0 auto; border-radius: 8px; }
+.lightbox figcaption { color: #e5e7eb; text-align: center; margin-top: 12px; font-size: .95rem; }
+.lb-close { position: absolute; top: -44px; right: 0; background: none; border: 0; color: #fff; font-size: 2.2rem; cursor: pointer; line-height: 1; }
 
 /* ---------- projects ---------- */
 .featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -216,7 +258,8 @@ a.contact-card:hover { background: rgba(255, 255, 255, .08); border-color: #e5a3
 
 /* ---------- responsive ---------- */
 @media (max-width: 960px) {
-  .hero-inner, .about-grid, .affiliations { grid-template-columns: 1fr; }
+  .hero-inner, .about-grid, .affiliations, .honors { grid-template-columns: 1fr; }
+  .gallery-item span { opacity: 1; }
   .hero-photo { justify-self: start; width: 200px; order: -1; }
   .hero-photo span { font-size: 3.5rem; }
   .featured, .project-list { grid-template-columns: 1fr 1fr; }

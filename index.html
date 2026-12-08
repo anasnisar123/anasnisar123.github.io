@@ -26,11 +26,7 @@
             <a class="btn btn-ghost" href="#contact">Get in touch</a>
           </div>
         </div>
-        <div class="hero-photo" aria-hidden="true">
-          <!-- To add a headshot: put assets/photo.jpg in the repo and replace the span below with
-               <img src="assets/photo.jpg" alt="Syed Anas Nisar"> -->
-          <span>SN</span>
-        </div>
+        <div class="hero-photo" id="hero-photo"><span>SN</span></div>
       </div>
       <a class="scroll-cue" href="#about" aria-label="Scroll to About">↓</a>
     </section>
@@ -49,13 +45,33 @@
       </div>
     </section>
 
-    <section class="section alt" id="affiliations-section">
+    <section class="section alt" id="honors">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Honors &amp; recognition</p>
+          <h2>Fellowships and awards</h2>
+        </div>
+        <div class="honors" id="honors-list"></div>
+      </div>
+    </section>
+
+    <section class="section" id="affiliations-section">
       <div class="container">
         <div class="section-head reveal">
           <p class="kicker">Affiliations</p>
           <h2>Education, programs &amp; support</h2>
         </div>
         <div class="affiliations" id="affiliations"></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="media">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">In the media</p>
+          <h2>Talks &amp; features</h2>
+        </div>
+        <div class="media-list" id="media-list"></div>
       </div>
     </section>
 
@@ -71,6 +87,21 @@
         <div class="featured" id="featured"></div>
       </div>
     </section>
+
+    <section class="section alt" id="gallery-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Gallery</p>
+          <h2>Conferences &amp; events</h2>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <dialog class="lightbox" id="lightbox">
+      <button class="lb-close" aria-label="Close">×</button>
+      <figure><img alt=""><figcaption></figcaption></figure>
+    </dialog>
 
     <section class="section dark" id="contact">
       <div class="container">
