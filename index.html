@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=202612091522" />
+  <link rel="stylesheet" href="style.css?v=202612091531" />
 </head>
 <body data-page="home">
   <header id="site-header"></header>
@@ -31,17 +31,28 @@
       <a class="scroll-cue" href="#about" aria-label="Scroll to About">↓</a>
     </section>
 
-    <section class="section airway-section" id="research-map">
+    <section class="section" id="stiffness-viewer">
       <div class="container">
         <div class="section-head reveal">
-          <p class="kicker">Research map</p>
-          <h2>One airway, many methods</h2>
-          <p class="lead">Particles follow the airflow from the trachea out to every branch. Hover or tap a branch to see the projects behind it.</p>
+          <p class="kicker">Interactive figure</p>
+          <h2>Seeing stiffness hidden in a CT scan</h2>
+          <p class="lead">Drag the handle to compare a patient's CT slice with the lung-tissue stiffness that my physics-informed neural network recovers from breathing motion.</p>
         </div>
-        <div class="airway-card reveal">
-          <svg id="airway" viewBox="0 0 1000 440" role="img" aria-label="Animated airway tree. Each branch is one research area."></svg>
-          <div class="airway-chips" id="airway-chips"></div>
-          <p class="airway-info" id="airway-info">Hover or tap a branch.</p>
+        <div class="cmp-card reveal">
+          <div class="cmp-tabs" id="cmp-tabs" role="tablist" aria-label="Stiffness map to show">
+            <button type="button" role="tab" data-k="planted">Planted truth</button>
+            <button type="button" role="tab" data-k="exact" class="on" aria-selected="true">Recovered, exact motion</button>
+            <button type="button" role="tab" data-k="registered">Recovered, registered motion</button>
+          </div>
+          <div class="cmp" id="cmp" style="--x: 50%">
+            <img class="cmp-base" src="assets/figures/stiff-ct.jpg" alt="Coronal CT slice of a patient's lungs" width="1000" height="650">
+            <img class="cmp-over" id="cmp-over" src="assets/figures/stiff-exact.jpg" alt="Relative stiffness map over the same CT slice" width="1000" height="650">
+            <span class="cmp-tag cmp-tag-l">CT</span><span class="cmp-tag cmp-tag-r">Stiffness</span>
+            <div class="cmp-line" aria-hidden="true"><span class="cmp-knob">⟷</span></div>
+            <input class="cmp-range" id="cmp-range" type="range" min="0" max="100" value="50" aria-label="Slide between the CT image and the stiffness map">
+          </div>
+          <div class="cmp-legend"><span>softer</span><i></i><span>stiffer</span><small>relative stiffness, 0.3 to 2.5 × lung mean</small></div>
+          <p class="cmp-note" id="cmp-note"></p>
         </div>
       </div>
     </section>
@@ -115,7 +126,7 @@
   </main>
 
   <footer id="site-footer"></footer>
-  <script src="data.js?v=202612091522"></script>
-  <script src="main.js?v=202612091522"></script>
+  <script src="data.js?v=202612091531"></script>
+  <script src="main.js?v=202612091531"></script>
 </body>
 </html>

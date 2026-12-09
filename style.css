@@ -292,28 +292,25 @@ a.contact-card:hover { background: rgba(255, 255, 255, .08); border-color: #e5a3
   .footer-inner { grid-template-columns: 1fr; }
   .footer-social { justify-content: start; }
 }
-/* ---------- research map (airway) ---------- */
-.airway-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 18px; box-shadow: 0 10px 30px rgba(80, 0, 0, .06); }
-#airway { width: 100%; height: auto; display: block; }
-.aw-tree path { fill: none; stroke: #ead9d6; stroke-linecap: round; }
-.aw-hi path { fill: none; stroke: rgba(80, 0, 0, .18); stroke-linecap: round; }
-.aw-parts circle { fill: #b0412e; }
-.aw-parts circle.g0 { fill: #500000; } .aw-parts circle.g1 { fill: #8a1c12; } .aw-parts circle.g2 { fill: #c0562d; } .aw-parts circle.g3 { fill: #e0954f; }
-.aw-parts circle.on { fill: #500000; }
-.aw-label { font: 600 17px var(--sans, Inter, sans-serif); fill: var(--body, #333); cursor: pointer; transition: fill .2s; }
-.aw-label.on, .aw-label:hover, .aw-label:focus { fill: var(--maroon); outline: none; text-decoration: underline; }
-.aw-hit { fill: transparent; cursor: pointer; }
-.airway-chips { display: none; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.airway-chips button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--body, #333); }
-.airway-chips button.on { border-color: var(--maroon); color: var(--maroon); background: #fbf3f2; }
-.airway-info { margin: 12px 4px 0; color: var(--muted); min-height: 1.6em; }
-.airway-info b { color: var(--maroon); }
-@media (max-width: 760px) {
-  .aw-labels { display: none; }
-  .airway-chips { display: flex; }
-  #airway { margin-right: -30%; width: 130%; }
-  .airway-card { overflow: hidden; }
-}
+/* ---------- CT / stiffness comparison slider ---------- */
+.cmp-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 10px 30px rgba(80, 0, 0, .06); max-width: 860px; margin: 0 auto; }
+.cmp-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.cmp-tabs button { font: inherit; font-size: .88rem; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 7px 14px; cursor: pointer; color: var(--body); }
+.cmp-tabs button:hover { border-color: var(--maroon); color: var(--maroon); }
+.cmp-tabs button.on { background: var(--maroon); border-color: var(--maroon); color: #fff; }
+.cmp { position: relative; border-radius: 12px; overflow: hidden; background: #000; user-select: none; touch-action: pan-y; }
+.cmp img { display: block; width: 100%; height: auto; }
+.cmp-over { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--x)); }
+.cmp-line { position: absolute; top: 0; bottom: 0; left: var(--x); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .25); pointer-events: none; }
+.cmp-knob { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 40px; height: 40px; border-radius: 50%; background: #fff; color: var(--maroon); display: grid; place-items: center; font-weight: 700; box-shadow: 0 2px 10px rgba(0, 0, 0, .35); }
+.cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+.cmp-range:focus-visible + .cmp-line, .cmp:focus-within .cmp-knob { outline: 3px solid #f0c15a; }
+.cmp-tag { position: absolute; top: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font-size: .75rem; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; }
+.cmp-tag-l { left: 12px; } .cmp-tag-r { right: 12px; }
+.cmp-legend { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 14px 2px 0; font-size: .85rem; color: var(--muted); }
+.cmp-legend i { flex: 0 1 220px; height: 10px; border-radius: 5px; background: linear-gradient(90deg, #000004, #3b0f70, #8c2981, #de4968, #fe9f6d, #fcfdbf); }
+.cmp-legend small { flex-basis: 100%; }
+.cmp-note { margin: 10px 2px 0; color: var(--body); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
