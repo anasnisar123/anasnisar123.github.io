@@ -203,16 +203,6 @@ const PROJECTS = [
     image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
-    title: "Microbiologically Influenced Corrosion: SEM Imaging",
-    tags: ["Experimental", "Imaging", "Materials"],
-    summary:
-      "SEM imaging and image analysis of microbiologically influenced corrosion samples, using Fiji/ImageJ and BigStitcher to stitch and quantify large micrographs.",
-    highlights: ["Large-area SEM mosaics", "Quantitative image analysis"],
-    stack: ["SEM", "Fiji / ImageJ", "BigStitcher"],
-    links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
-  },
-  {
     title: "Aortic Compliance (Capacitance) Expression",
     tags: ["CFD"],
     summary:
