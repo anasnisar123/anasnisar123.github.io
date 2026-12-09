@@ -171,24 +171,6 @@ if (page === "projects") {
   if (btn) btn.click();
 }
 
-/* ---------- CT / stiffness comparison slider (home) ---------- */
-const CMP_NOTES = {
-  planted: "A stiff region planted in a real patient's lung (patient-specific surrogate), the pattern the network has to find.",
-  exact: "Recovered from exact breathing motion with a label-free, weak-form PINN: it matches the planted pattern (correlation 0.999 on this slice).",
-  registered: "Recovered from motion estimated by image registration: registration error blurs the map (correlation 0.71), which is why registration accuracy matters.",
-};
-function cmpViewer() {
-  const box = $("#cmp"); if (!box) return;
-  const range = $("#cmp-range"), over = $("#cmp-over"), note = $("#cmp-note");
-  const set = (v) => box.style.setProperty("--x", v + "%");
-  range.addEventListener("input", () => set(range.value));
-  document.querySelectorAll("#cmp-tabs button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("#cmp-tabs button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
-    over.src = "assets/figures/stiff-" + b.dataset.k + ".jpg"; note.textContent = CMP_NOTES[b.dataset.k];
-  }));
-  note.textContent = CMP_NOTES.exact;
-}
-if (page === "home") cmpViewer();
 
 /* ---------- publications ---------- */
 if (page === "publications") {
