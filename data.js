@@ -72,8 +72,8 @@ const AFFILIATIONS = [
   {
     group: "Education",
     items: [
-      { name: "Texas A&M University", note: "Ph.D., Mechanical Engineering", logo: "assets/logos/tamu.png", url: "https://www.tamu.edu" },
-      { name: "NED University of Engineering & Technology", note: "Karachi, Pakistan", logo: "assets/logos/ned.png", url: "https://www.neduet.edu.pk" },
+      { name: "Texas A&M University", note: "Ph.D., Mechanical Engineering (expected Aug 2027) · M.S., Mechanical Engineering (Dec 2025)", logo: "assets/logos/tamu.png", url: "https://www.tamu.edu" },
+      { name: "NED University of Engineering & Technology", note: "B.E., Mechanical Engineering (Aug 2023) · Karachi, Pakistan", logo: "assets/logos/ned.png", url: "https://www.neduet.edu.pk" },
     ],
   },
   {
