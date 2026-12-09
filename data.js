@@ -26,7 +26,7 @@ const CONTACT = {
 // Honors & recognition (home page)
 const HONORS = [
   {
-    title: "Dissertation Fellowship, 2026–2027 (Round 1)",
+    title: "Dissertation Fellowship, 2026–2027",
     org: "Texas A&M Graduate and Professional School",
     year: "2026",
     text: "Awarded for dissertation research on patient-specific digital twins of the respiratory system that turn high-fidelity simulations into reduced-order models for real-time ventilator decision support.",
