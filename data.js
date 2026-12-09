@@ -134,6 +134,7 @@ const PROJECTS = [
     stack: ["JAX", "TensorFlow", "ANSYS Fluent", "OpenFOAM", "SAC"],
     links: [],
     image: [
+      { src: "assets/figures/aerosol-g0g6.webp", caption: "Whole airway G0–G6, trachea to all 64 outlets: tracer particles carried by the steady Fluent RANS flow at 60 L/min, coloured by speed (ParaView)" },
       { src: "assets/figures/aerosol-g3g5.webp", caption: "Lagrangian tracker in the G3–G5 airway: 2,000 particles (10 µm) at Re 1500, coloured by speed; clusters at the carinas are impaction deposits (ParaView)" },
       { src: "assets/figures/aerosol-targeting.jpg", caption: "Gradient-based targeting: particle paths at the starting breath (73% to target branch) vs the optimised breath (98%)" },
     ],   // e.g. "assets/figures/my-figure.png"
