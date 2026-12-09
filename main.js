@@ -141,10 +141,10 @@ function projectCard(p, i, compact = false) {
         ${imgs.length > 1 ? `<div class="fig-dots">${imgs.map((_, k) => `<button aria-label="Show figure ${k + 1}" class="${k ? "" : "on"}" data-k="${k}"></button>`).join("")}</div>` : ""}
         ${compact ? "" : `<figcaption>${imgs.map((f, k) => `<span ${k ? "hidden" : ""}>${esc(f.caption)}</span>`).join("")}</figcaption>`}
       </figure>`
-    : `<div class="fig-placeholder"><span>Figure coming soon</span></div>`;
+    : "";
   return `
     <article class="project ${compact ? "compact" : ""}" data-tags="${esc(p.tags.join("|"))}">
-      <div class="project-fig">${fig}</div>
+      ${fig ? `<div class="project-fig">${fig}</div>` : ""}
       <div class="project-body">
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
