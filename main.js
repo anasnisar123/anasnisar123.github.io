@@ -146,10 +146,6 @@ function projectCard(p, i, compact = false) {
     <article class="project ${compact ? "compact" : ""}" data-tags="${esc(p.tags.join("|"))}">
       <div class="project-fig">${fig}</div>
       <div class="project-body">
-        <div class="project-meta">
-          <span class="status s-${p.status.toLowerCase().replace(/[^a-z]/g, "")}">${esc(p.status)}</span>
-          <span class="venue">${esc(p.venue)}</span>
-        </div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(p.summary)}</p>
         ${compact ? "" : `

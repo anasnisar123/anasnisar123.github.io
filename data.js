@@ -30,7 +30,8 @@ const HONORS = [
     org: "Texas A&M Graduate and Professional School",
     year: "2026",
     text: "Awarded for dissertation research on patient-specific digital twins of the respiratory system that turn high-fidelity simulations into reduced-order models for real-time ventilator decision support.",
-    image: "assets/photos/fellowship-banner.jpg",
+    logo: "assets/logos/tamu.png",
+    image: "",
     url: "https://grad.tamu.edu/funding/dissertation-fellowships/2026-2027-dissertation-fellowship-awardees.html",
     linkLabel: "Read the announcement",
   },
@@ -86,16 +87,18 @@ const AFFILIATIONS = [
 ];
 
 const ABOUT = [
-  "My Ph.D. research asks how a patient-specific digital twin of the respiratory system could make mechanical ventilation safer. Ventilators are tuned with global measurements of resistance and compliance, but injured lungs are heterogeneous: collapsed, fluid-filled and over-distended regions sit side by side.",
-  "To capture that, I combine high-fidelity fluid–structure interaction (FSI) simulations of CT-derived airways with reduced-order impedance models, inverse mechanics on paired CT scans, physics-informed neural networks, reinforcement learning and deep-learning segmentation. Most of my heavy computation runs on the Texas A&M HPRC clusters (Grace, FASTER).",
-  "I am a 2026–2027 Texas A&M Dissertation Fellow, and as Entrepreneurial Lead in the NSF I-Corps program I worked with clinicians and healthcare stakeholders to shape how this technology could reach the bedside.",
+  "I am a mechanical engineer who builds patient-specific computational models of the lungs and cardiovascular system, and turns them into tools that can support decisions at the bedside. My Ph.D. work at Texas A&M develops digital twins that help manage patients on mechanical ventilators.",
+  "My core skill is simulation. I build two-way coupled fluid-structure interaction (FSI) models in ANSYS Fluent and Mechanical, with nonlinear and hyperelastic finite elements for anisotropic soft tissue, and I also work in Abaqus and OpenFOAM. Mesh convergence, verification and validation are part of every model I build, and I reduce high-fidelity results to lumped resistance-compliance (RC) networks and regression-based reduced-order models that run in real time.",
+  "On the data side, I write Python, PyTorch and JAX to build physics-informed neural networks, reinforcement learning agents and 3D segmentation models, and I run large jobs on the Texas A&M HPRC clusters with Slurm. I process DICOM data, register paired CT scans, and reconstruct patient airways in 3D Slicer and SolidWorks.",
+  "I also have hands-on lab experience: electrochemical testing (OCP, LSV, CV), electron microscopy and surface analysis (SEM, TEM, FIB, EDS, XPS), thermocouples and IR thermography. I am a 2026–2027 Texas A&M Dissertation Fellow and, as Entrepreneurial Lead for NSF I-Corps, I interviewed 250 clinicians and stakeholders and won the program's national Pacemaker and Road Warrior Awards.",
 ];
 
 const SKILLS = [
-  { group: "Simulation", items: ["ANSYS Fluent (FSI, DPM)", "OpenFOAM", "Finite elements", "Reduced-order / RC models"] },
-  { group: "Machine learning", items: ["PyTorch", "JAX", "TensorFlow", "PINNs", "Reinforcement learning (SAC, PPO)", "3D segmentation"] },
-  { group: "Imaging", items: ["CT registration", "TotalSegmentator", "Fiji / ImageJ", "SEM imaging"] },
-  { group: "Computing", items: ["Python", "Slurm / HPC", "ParaView", "Git"] },
+  { group: "Simulation", items: ["ANSYS Fluent", "ANSYS Mechanical", "Abaqus", "OpenFOAM", "Two-way FSI", "Hyperelastic FEA", "Mesh convergence, V&V"] },
+  { group: "Reduced-order modeling", items: ["RC networks", "Regression-based ROMs", "Digital twins"] },
+  { group: "Machine learning & programming", items: ["Python", "PyTorch", "JAX", "PINNs", "Reinforcement learning", "3D segmentation", "MATLAB", "HPC / Slurm"] },
+  { group: "Imaging & CAD", items: ["DICOM processing", "CT registration", "3D Slicer", "SolidWorks", "ParaView"] },
+  { group: "Experimental", items: ["OCP, LSV, CV", "SEM, TEM, FIB", "EDS, XPS", "IR thermography"] },
 ];
 
 // tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
@@ -103,8 +106,6 @@ const PROJECTS = [
   {
     title: "Regional Lung Stiffness from Paired CT",
     tags: ["Imaging", "Inverse mechanics", "AI"],
-    status: "Submitted",
-    venue: "Computers in Biology and Medicine",
     summary:
       "Recovers a regional stiffness map of the lung from an exhale/inhale CT pair with a finite-strain weak-form inversion, comparing a classical RBF + truncated-SVD solver with a weak-form PINN. Tested on patient-specific synthetic surrogates built from 40 public CT pairs to find the registration accuracy that stiffness maps actually need.",
     highlights: [
@@ -116,16 +117,13 @@ const PROJECTS = [
     links: [],
     image: [
       { src: "assets/figures/lung-stiffness-maps.jpg", caption: "Relative stiffness maps: (a) patient-specific surrogate (planted truth, recovered with exact and registered motion, null control); (b) real exhale–inhale CT pair" },
-      { src: "assets/figures/lung-stiffness-pinn.jpg", caption: "Real patient CT with lung domain, planted stiffness, and the weak-form PINN recovery (corr. 0.992)" },
     ],
   },
   {
     title: "Learn-to-Target: PINN-Accelerated, RL-Optimized Aerosol Delivery",
     tags: ["CFD", "AI", "Reinforcement learning"],
-    status: "In progress",
-    venue: "Target: Physics of Fluids",
     summary:
-      "A differentiable airway model — a PINN flow surrogate plus a JAX particle tracker — for targeting inhaled drugs to specific lung regions. Gradients give deposition sensitivity maps; a Soft Actor-Critic agent learns multi-step breathing waveforms that steer aerosol where it is needed.",
+      "A differentiable airway model (a PINN flow surrogate plus a JAX particle tracker) for targeting inhaled drugs to specific lung regions. Gradients give deposition sensitivity maps; a Soft Actor-Critic agent learns multi-step breathing waveforms that steer aerosol where it is needed.",
     highlights: [
       "Whole-lung geometry: trachea to generation 6 (64 outlets)",
       "Fluent FSI training data, Re 500–2000, validated against OpenFOAM",
@@ -136,14 +134,11 @@ const PROJECTS = [
     image: [
       { src: "assets/figures/aerosol-g0g6.webp", caption: "Whole airway G0–G6, trachea to all 64 outlets: tracer particles carried by the steady Fluent RANS flow at 60 L/min, coloured by speed (ParaView)" },
       { src: "assets/figures/aerosol-g3g5.webp", caption: "Lagrangian tracker in the G3–G5 airway: 2,000 particles (10 µm) at Re 1500, coloured by speed; clusters at the carinas are impaction deposits (ParaView)" },
-      { src: "assets/figures/aerosol-targeting.jpg", caption: "Gradient-based targeting: particle paths at the starting breath (73% to target branch) vs the optimised breath (98%)" },
-    ],   // e.g. "assets/figures/my-figure.png"
+    ],
   },
   {
     title: "VASM: Annotation-Protocol-Aware Pulmonary Embolism Segmentation",
     tags: ["Imaging", "AI"],
-    status: "In progress",
-    venue: "Target: MICCAI 2027",
     summary:
       "Public pulmonary-embolism CT datasets were labelled under different protocols that depend on vessel anatomy. VASM learns one protocol-free clot map plus a small, interpretable vessel-conditioned observation model per dataset, enabling training on all public scans and few-shot adaptation to new labelling protocols.",
     highlights: [
@@ -155,14 +150,11 @@ const PROJECTS = [
     links: [],
     image: [
       { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), the vessel map that conditions the model (yellow) and the labelled emboli (red)" },
-      { src: "assets/figures/pe-protocols.jpg", caption: "Why the labels disagree: FUMPE labelled twice, each dataset's mix of vessel sizes, how each outlines clots (mean HU), and how a pooled nnU-Net follows the majority (CAD-PE) style" },
     ],
   },
   {
     title: "Digital Twin of the Human Lung: Whole-Lung RC Model",
     tags: ["CFD", "Digital twin"],
-    status: "Dissertation",
-    venue: "Ph.D. proposal & technical report",
     summary:
       "Patient-specific reduced-order model of the full airway tree (G0–G23) for ventilator management. Resistances and compliances for the CT-derived branches come from FSI simulations; deeper generations use FSI-fitted tube laws. Predicts regional time constants and pendelluft, and is checked against 12 published physiological tests.",
     highlights: [
@@ -177,10 +169,8 @@ const PROJECTS = [
   {
     title: "Impedance Framework for Phase-Resolved Ventilation Heterogeneity",
     tags: ["CFD", "Digital twin"],
-    status: "Manuscript",
-    venue: "Journal manuscript",
     summary:
-      "Couples FSI simulations of a symmetric G3–G5 airway with segment-level impedance modelling to quantify how airflow timing and distribution differ between lung regions — the building block of the lung digital twin.",
+      "Couples FSI simulations of a symmetric G3–G5 airway with segment-level impedance modelling to quantify how airflow timing and distribution differ between lung regions, the building block of the lung digital twin.",
     highlights: [
       "Segment-level resistance & compliance from FSI",
       "Uncertainty analysis of impedance parameters",
@@ -192,10 +182,8 @@ const PROJECTS = [
   {
     title: "Pendelluft: Physiology, Monitoring and Ventilatory Management",
     tags: ["Review", "Digital twin"],
-    status: "Manuscript",
-    venue: "Review article (with Houston Methodist Hospital)",
     summary:
-      "Structured review of 30+ clinical and physiological studies since 2020 on pendelluft — gas moving between lung regions without a change in tidal volume — interpreted with a two-compartment spring–damper model that explains when PEEP and pressure support reduce it.",
+      "Structured review of 30+ clinical and physiological studies since 2020 on pendelluft (gas moving between lung regions without a change in tidal volume), interpreted with a two-compartment spring–damper model that explains when PEEP and pressure support reduce it.",
     highlights: [
       "Structured PubMed search, 2020–2026",
       "Mechanistic two-compartment model",
@@ -207,10 +195,8 @@ const PROJECTS = [
   {
     title: "Nanofluid Corrosion: Passivation of Aluminum",
     tags: ["Experimental", "Materials"],
-    status: "Published",
-    venue: "AOJE",
     summary:
-      "Electrochemical study showing how silica nanoparticles and the surfactant SDBS cooperate to passivate aluminum in chloride environments — relevant to nanofluid heat-transfer fluids in heat exchangers and solar thermal systems.",
+      "Electrochemical study showing how silica nanoparticles and the surfactant SDBS cooperate to passivate aluminum in chloride environments, relevant to nanofluid heat-transfer fluids in heat exchangers and solar thermal systems.",
     highlights: ["Electrochemical corrosion testing", "Surface characterization"],
     stack: ["Electrochemistry", "SEM"],
     links: [],
@@ -219,8 +205,6 @@ const PROJECTS = [
   {
     title: "Microbiologically Influenced Corrosion: SEM Imaging",
     tags: ["Experimental", "Imaging", "Materials"],
-    status: "In progress",
-    venue: "Experimental study",
     summary:
       "SEM imaging and image analysis of microbiologically influenced corrosion samples, using Fiji/ImageJ and BigStitcher to stitch and quantify large micrographs.",
     highlights: ["Large-area SEM mosaics", "Quantitative image analysis"],
@@ -231,8 +215,6 @@ const PROJECTS = [
   {
     title: "Aortic Compliance (Capacitance) Expression",
     tags: ["CFD"],
-    status: "Published",
-    venue: "AOJE, 2024",
     summary:
       "Fluid–structure study of blood flow in the ascending aorta, deriving an expression for vessel capacitance that links flow dynamics to wall compliance.",
     highlights: ["FSI of the ascending aorta", "Analytical capacitance model"],
@@ -289,12 +271,3 @@ const PUBLICATIONS = [
   },
 ];
 
-const TALKS = [
-  "APS Division of Fluid Dynamics — 2026",
-  "ASME FEDSM — CT Lung Airway FSI poster, 2026",
-  "ASTFE Thermal & Fluids Engineering Conference — 2025, 2026",
-  "SHTC — 2025, 2026",
-  "European Respiratory Society Congress — 2025",
-  "TAMU AI Conference — 2026",
-  "TAMU HPRC Symposium — analytical model & CT airway CFD posters, 2025",
-];
