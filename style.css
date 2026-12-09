@@ -292,6 +292,29 @@ a.contact-card:hover { background: rgba(255, 255, 255, .08); border-color: #e5a3
   .footer-inner { grid-template-columns: 1fr; }
   .footer-social { justify-content: start; }
 }
+/* ---------- research map (airway) ---------- */
+.airway-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 20px 22px 18px; box-shadow: 0 10px 30px rgba(80, 0, 0, .06); }
+#airway { width: 100%; height: auto; display: block; }
+.aw-tree path { fill: none; stroke: #ead9d6; stroke-linecap: round; }
+.aw-hi path { fill: none; stroke: rgba(80, 0, 0, .18); stroke-linecap: round; }
+.aw-parts circle { fill: #b0412e; }
+.aw-parts circle.g0 { fill: #500000; } .aw-parts circle.g1 { fill: #8a1c12; } .aw-parts circle.g2 { fill: #c0562d; } .aw-parts circle.g3 { fill: #e0954f; }
+.aw-parts circle.on { fill: #500000; }
+.aw-label { font: 600 17px var(--sans, Inter, sans-serif); fill: var(--body, #333); cursor: pointer; transition: fill .2s; }
+.aw-label.on, .aw-label:hover, .aw-label:focus { fill: var(--maroon); outline: none; text-decoration: underline; }
+.aw-hit { fill: transparent; cursor: pointer; }
+.airway-chips { display: none; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.airway-chips button { font: inherit; font-size: .85rem; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px; cursor: pointer; color: var(--body, #333); }
+.airway-chips button.on { border-color: var(--maroon); color: var(--maroon); background: #fbf3f2; }
+.airway-info { margin: 12px 4px 0; color: var(--muted); min-height: 1.6em; }
+.airway-info b { color: var(--maroon); }
+@media (max-width: 760px) {
+  .aw-labels { display: none; }
+  .airway-chips { display: flex; }
+  #airway { margin-right: -30%; width: 130%; }
+  .airway-card { overflow: hidden; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .reveal, .project, .logo-card { opacity: 1; transform: none; transition: none; }

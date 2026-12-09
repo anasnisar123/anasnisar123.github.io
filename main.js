@@ -166,7 +166,113 @@ if (page === "projects") {
     const t = b.textContent;
     document.querySelectorAll(".project").forEach((c) => (c.hidden = t !== "All" && !c.dataset.tags.split("|").includes(t)));
   }));
+  const want = decodeURIComponent((location.hash.match(/tag=([^&]+)/) || [])[1] || "");
+  const btn = [...document.querySelectorAll(".filter")].find((b) => b.textContent === want);
+  if (btn) btn.click();
 }
+
+/* ---------- interactive airway map (home) ---------- */
+const AIRWAY_AREAS = [
+  { label: "CT imaging", tag: "Imaging" },
+  { label: "Inverse mechanics", tag: "Inverse mechanics" },
+  { label: "PINNs & deep learning", tag: "AI" },
+  { label: "CFD & FSI", tag: "CFD" },
+  { label: "Reinforcement learning", tag: "Reinforcement learning" },
+  { label: "Digital twin", tag: "Digital twin" },
+  { label: "Clinical review", tag: "Review" },
+  { label: "Materials & corrosion", tag: "Materials" },
+];
+function airwayMap() {
+  const svg = $("#airway"); if (!svg) return;
+  const NS = "http://www.w3.org/2000/svg", W = [22, 14, 9, 6];
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  // symmetric 3-generation tree, trachea on the left
+  const nodes = [{ x: 30, y: 220, g: -1 }];
+  const segs = [];               // {d, g, leaf, parent}
+  const xs = [250, 470, 640, 770];
+  const trachea = { d: "M30,220 L250,220", g: 0, parent: null, x: 250, y: 220 };
+  segs.push(trachea);
+  // children of the trachea start at its end
+  (function growFrom(px, py, g, span, parent) {
+    if (g > 3) return;
+    for (const s of [-1, 1]) {
+      const x = xs[g], y = py + s * span, dx = (x - px) * 0.55;
+      const seg = { d: `M${px},${py} C${px + dx},${py} ${x - dx},${y} ${x},${y}`, g, parent, x, y };
+      segs.push(seg); growFrom(x, y, g + 1, span / 2, seg);
+    }
+  })(250, 220, 1, 104, trachea);
+  const gTree = mk("g", { class: "aw-tree" }), gHi = mk("g", { class: "aw-hi" }), gP = mk("g", { class: "aw-parts" }), gL = mk("g", { class: "aw-labels" });
+  svg.append(gTree, gHi, gP, gL);
+  segs.forEach((s) => {
+    s.el = mk("path", { d: s.d, "stroke-width": W[s.g] }); gTree.append(s.el);
+    s.len = s.el.getTotalLength();
+  });
+  const leaves = segs.filter((s) => s.g === 3).sort((a, b) => a.y - b.y);
+  leaves.forEach((lf, i) => {
+    lf.area = AIRWAY_AREAS[i]; lf.path = [];
+    for (let s = lf; s; s = s.parent) lf.path.unshift(s);
+    const t = mk("text", { x: lf.x + 16, y: lf.y + 5, class: "aw-label", tabindex: 0, role: "button" }); t.textContent = lf.area.label;
+    const hit = mk("rect", { x: lf.x - 30, y: lf.y - 20, width: 250, height: 40, class: "aw-hit" });
+    lf.text = t; gL.append(hit, t);
+    [hit, t].forEach((e) => {
+      e.addEventListener("mouseenter", () => select(i)); e.addEventListener("focus", () => select(i));
+      e.addEventListener("click", () => (location.href = "projects.html#tag=" + encodeURIComponent(lf.area.tag)));
+      e.addEventListener("keydown", (ev) => ev.key === "Enter" && (location.href = "projects.html#tag=" + encodeURIComponent(lf.area.tag)));
+    });
+  });
+  svg.addEventListener("mouseleave", () => select(-1));
+  const chips = $("#airway-chips");
+  chips.innerHTML = leaves.map((lf, i) => `<button type="button" data-i="${i}">${esc(lf.area.label)}</button>`).join("");
+  chips.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => select(+b.dataset.i)));
+  let sel = -1;
+  function select(i) {
+    sel = i; gHi.innerHTML = "";
+    chips.querySelectorAll("button").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
+    leaves.forEach((lf, k) => lf.text.classList.toggle("on", k === i));
+    const info = $("#airway-info");
+    if (i < 0) { info.textContent = "Hover or tap a branch."; return; }
+    const lf = leaves[i];
+    lf.path.forEach((s) => gHi.append(mk("path", { d: s.d, "stroke-width": W[s.g] })));
+    const ps = PROJECTS.filter((p) => p.tags.includes(lf.area.tag));
+    info.innerHTML = `<b>${esc(lf.area.label)}:</b> ${ps.map((p) => esc(p.title)).join(" · ") || "coming soon"} <a href="projects.html#tag=${encodeURIComponent(lf.area.tag)}">See projects →</a>`;
+  }
+  // particles: each follows trachea -> one leaf, slowing down in deeper generations (as in the lung)
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const N = reduce ? 0 : 90, SPEED = [260, 190, 140, 100];
+  const parts = Array.from({ length: N }, () => {
+    const c = mk("circle", { r: 3.2 }); gP.append(c);
+    return { c, leaf: 0, k: 0, s: 0, off: 0 };
+  });
+  function respawn(p, stagger) {
+    p.leaf = sel >= 0 && Math.random() < 0.7 ? sel : (Math.random() * leaves.length) | 0;
+    p.k = 0; p.s = stagger ? Math.random() * leaves[p.leaf].path[0].len : -Math.random() * 120; p.off = (Math.random() - 0.5) * 0.7;
+  }
+  parts.forEach((p) => { respawn(p, true); p.k = (Math.random() * 4) | 0; });
+  let last = 0, running = false;
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
+    for (const p of parts) {
+      const path = leaves[p.leaf].path; let seg = path[p.k];
+      p.s += SPEED[seg.g] * dt;
+      while (p.s > seg.len) { p.s -= seg.len; p.k++; if (p.k >= path.length) { respawn(p, false); break; } seg = path[p.k]; }
+      seg = leaves[p.leaf].path[p.k];
+      if (p.s < 0) { p.c.setAttribute("opacity", 0); continue; }
+      const pt = seg.el.getPointAtLength(p.s), a = seg.el.getPointAtLength(Math.min(seg.len, p.s + 1));
+      const nx = -(a.y - pt.y), ny = a.x - pt.x, nl = Math.hypot(nx, ny) || 1, w = W[seg.g] * p.off;
+      p.c.setAttribute("cx", (pt.x + nx / nl * w).toFixed(1)); p.c.setAttribute("cy", (pt.y + ny / nl * w).toFixed(1));
+      const fade = p.k === 3 ? Math.max(0, 1 - p.s / seg.len) : p.k === 0 ? Math.min(1, p.s / 25) : 1;
+      p.c.setAttribute("opacity", fade.toFixed(2));
+      p.c.setAttribute("class", "g" + seg.g + (sel >= 0 && p.leaf === sel ? " on" : ""));
+    }
+    requestAnimationFrame(frame);
+  }
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !running && N) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    else if (!e.isIntersecting) running = false;
+  }).observe(svg);
+}
+if (page === "home") airwayMap();
 
 /* ---------- publications ---------- */
 if (page === "publications") {
