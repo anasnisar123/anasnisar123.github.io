@@ -5,7 +5,7 @@
 
 const PROFILE = {
   name: "Syed Anas Nisar",
-  role: "Ph.D. Candidate, Mechanical Engineering",
+  role: "Ph.D. Candidate, Dissertation Fellow",
   affiliation: "Texas A&M University · Advisor: Prof. Debjyoti Banerjee",
   tagline:
     "I build physics-based and AI-driven digital twins of the human lung, from CT-derived tissue stiffness to airflow, aerosol delivery and ventilator management.",
@@ -19,7 +19,7 @@ const CONTACT = {
   scholar: "https://scholar.google.com/citations?hl=en&user=7cS7ImMAAAAJ",
   cv: "assets/cv.pdf",
   github: "https://github.com/anasnisar123",
-  location: "College Station, Texas, USA",
+  location: "Texas, USA",
   photo: "assets/photos/headshot.jpg",
 };
 
