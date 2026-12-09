@@ -14,10 +14,10 @@ const PROFILE = {
 // Contact section. Leave a value as "" to hide that entry on the site.
 const CONTACT = {
   email: "anas_nisar@tamu.edu",
-  phone: "",          // TODO e.g. "+1 (979) 000-0000"
-  linkedin: "",       // TODO full URL
-  scholar: "",        // TODO full Google Scholar URL
-  cv: "",             // TODO put your CV at assets/cv.pdf and write "assets/cv.pdf"
+  phone: "+1 (979) 709-0691",
+  linkedin: "https://www.linkedin.com/in/syed-anas-nisar-685967199/",
+  scholar: "https://scholar.google.com/citations?hl=en&user=7cS7ImMAAAAJ",
+  cv: "assets/cv.pdf",
   github: "https://github.com/anasnisar123",
   location: "College Station, Texas, USA",
   photo: "assets/photos/headshot.jpg",
@@ -35,11 +35,11 @@ const HONORS = [
     linkLabel: "Read the announcement",
   },
   {
-    title: "Entrepreneurial Lead, NSF I-Corps",
-    org: "National Science Foundation",
-    year: "",
+    title: "Entrepreneurial Lead, NSF I-Corps & AccelCorps",
+    org: "National Science Foundation · Team “Virtual Lung Solutions”",
+    year: "2025–2026",
     logo: "assets/logos/nsf.png",
-    text: "Led customer discovery with clinicians and healthcare stakeholders to shape the clinical use and commercialization strategy of the lung digital-twin technology.",
+    text: "Won two NSF I-Corps national awards, the Pacemaker Award and the Road Warrior Award. Engaged 250 clinicians and stakeholders in customer discovery and led MVP development through 3 prototypes and 6+ design cycles.",
     image: "",
     url: "https://www.linkedin.com/feed/update/urn:li:activity:7435895780613193728",
     linkLabel: "See the LinkedIn post",
@@ -153,7 +153,10 @@ const PROJECTS = [
     ],
     stack: ["PyTorch", "3D U-Net / Swin", "Slurm"],
     links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
+    image: [
+      { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), the vessel map that conditions the model (yellow) and the labelled emboli (red)" },
+      { src: "assets/figures/pe-protocols.jpg", caption: "Why the labels disagree: FUMPE labelled twice, each dataset's mix of vessel sizes, how each outlines clots (mean HU), and how a pooled nnU-Net follows the majority (CAD-PE) style" },
+    ],
   },
   {
     title: "Digital Twin of the Human Lung: Whole-Lung RC Model",
@@ -239,34 +242,49 @@ const PROJECTS = [
   },
 ];
 
-// Draft list from your manuscript folders. Replace with your final list.
-// Each group renders as its own heading on the Publications page.
+// From the CV (Dec 2026). Each group renders as its own heading on the Publications page.
+// peer: true groups are counted as peer-reviewed papers on the home page.
 const PUBLICATIONS = [
   {
     group: "Journal articles",
+    peer: true,
     items: [
-      { year: "2025", text: "S. A. Nisar, R. Arulkumar, B. Jones, S. Shafiee, D. Banerjee. Enhanced Passivation of Aluminum via Cooperative Effects of Silica Nanoparticles and SDBS in Chloride Environments.", venue: "AOJE", url: "" },
-      { year: "2024", text: "S. A. Nisar et al. Aortic capacitance expression (AOJE-24-1136).", venue: "AOJE", url: "" },
+      { year: "2026", text: "Nisar, S.A., Arulkumar, R., Jones, B., and Banerjee, D. A Hierarchical Business Model for Translating Digital Twins (DT): A Case Study for Health Care Applications from Research to Market.", venue: "ASME Open Journal of Engineering, Vol. 5, 2026", url: "https://doi.org/10.1115/1.4064961" },
+      { year: "2026", text: "Nisar, S.A., Arulkumar, R., Jones, B., Shafiee, S., and Banerjee, D. Enhanced Passivation of Aluminum via Cooperative Effects of Silica Nanoparticles and SDBS in Chloride Environments.", venue: "ASME Open Journal of Engineering, Vol. 5, 2026", url: "https://doi.org/10.1115/1.4071361" },
+      { year: "2025", text: "Nisar, S.A., and Banerjee, D. Dynamic Analysis of Aortic Flows: Transient Response of Flow-Compliance and Flow-Resistance When Subjected to Sinusoidal Variations of Input Pressure.", venue: "ASME Open Journal of Engineering, Vol. 4, p. 041004, 2025", url: "https://doi.org/10.1115/1.4067644" },
+      { year: "2024", text: "Abbas, W., Khan, B.I., Jamil, T., Nisar, S.A., and Chandio, A.D. Failure Analysis of Y-Anchors of Hot Cyclone Refractory of Circulating Fluidized Bed Boilers.", venue: "Journal of Failure Analysis and Prevention, Vol. 24, No. 6, pp. 2749–2760, 2024", url: "" },
     ],
   },
   {
-    group: "Under review",
+    group: "Conference papers",
+    peer: true,
     items: [
-      { year: "2026", text: "S. A. Nisar, D. Banerjee, J. Tao. Registration Accuracy Required for Regional Lung Stiffness Estimation from Paired CT-Scans.", venue: "Computers in Biology and Medicine", url: "" },
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. Simulation of Fluid–Structure Interaction (FSI) in Bifurcated Airways for Estimating Flow Impedances (Capacitance and Resistance) Using Reduced Order Models (ROM).", venue: "ASME 2026 Fluids Engineering Division Summer Meeting, Bellevue, WA, July 26–29, 2026", url: "" },
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. Evaluation of Silica Nanofluids and Surfactant Additives for Enhanced Corrosion Resistance of Aluminum Substrates.", venue: "ASME 2026 Heat Transfer Summer Conference, Bellevue, WA, July 26–29, 2026", url: "" },
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. Leveraging Fluid-Capacitance-Based Modeling of Airways for Digital Twin Development of Pulmonary Systems.", venue: "11th Thermal and Fluids Engineering Conference (TFEC), Tempe, AZ, Mar. 9–12, 2026", url: "" },
+      { year: "2026", text: "Nisar, S.A., Chavan, C.R., Arulkumar, R., Jones, B., Shafiee, S., and Banerjee, D. Modulation of Corrosion Resistance by Varying the Combination of Nanofluids with Additives (Surfactants).", venue: "11th Thermal and Fluids Engineering Conference (TFEC), Tempe, AZ, Mar. 9–12, 2026", url: "" },
+      { year: "2025", text: "Bhattacharya, R., Banerjee, D., and Nisar, S.A. Corrosion Mitigation of Metallic and Alloy Substrates Using Nanofluids Based Coolants.", venue: "ASME 2025 Heat Transfer Summer Conference, Westminster, CO, July 8–10, 2025", url: "https://doi.org/10.1115/HT2025-156914" },
+      { year: "2025", text: "Nisar, S.A., and Banerjee, D. Immersion Cooling in Data Centers: A Comprehensive Review of Benefits, Challenges, and Future Directions.", venue: "10th Thermal and Fluids Engineering Conference (TFEC), Washington, DC, Mar. 9–12, 2025, pp. 1513–1533", url: "https://doi.org/10.1615/TFEC2025.hpu.056368" },
+      { year: "2025", text: "Nisar, S.A., and Banerjee, D. Applying Electrical Circuit Principles to Fluid Dynamics: An RC Circuit Approach to Pipe Flow.", venue: "10th Thermal and Fluids Engineering Conference (TFEC), Washington, DC, Mar. 9–12, 2025, pp. 775–788", url: "https://doi.org/10.1615/TFEC2025.fnd.056401" },
     ],
   },
   {
-    group: "In preparation",
+    group: "Posters",
+    peer: false,
     items: [
-      { year: "", text: "S. A. Nisar, R. Arulkumar, D. Banerjee. Impedance-Based Framework for Quantifying Phase-Resolved Ventilation Heterogeneity in Airway Networks.", venue: "", url: "" },
-      { year: "", text: "S. A. Nisar, A. Zainab, D. Banerjee. Recent Advances in Pendelluft Physiology, Monitoring, and Ventilatory Management.", venue: "", url: "" },
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. AI-Driven Digital Twins for Predicting Lung Mechanics by Leveraging Computational Fluid Dynamics.", venue: "11th Thermal and Fluids Engineering Conference (TFEC), Tempe, AZ, Mar. 2026 (Thermopedia)", url: "" },
+      { year: "2025", text: "Nisar, S.A., Villarreal, K., Arulkumar, R., Jones, B., Chavan, C.R., and Banerjee, D. Investigating Effect of Nano-Fluid with Silica (SiO₂) Nanoparticles and Surfactant (SDBS) on Corrosion of Aluminum.", venue: "9th Annual Texas A&M Conference on Energy, College Station, TX, Sept. 25–26, 2025", url: "" },
+      { year: "2025", text: "Nisar, S.A., Villarreal, K., Arulkumar, R., Jones, B., Chavan, C.R., and Banerjee, D. Investigating Effect of Nano-Fluid with Silica (SiO₂) Nanoparticles and Surfactant (SDBS) on Corrosion of Aluminum.", venue: "Texas HSRUs Engineering & Physics Research Showcase, Sept. 12, 2025", url: "" },
+      { year: "2025", text: "Nisar, S.A., Villarreal, K., Arulkumar, R., Jones, B., Chavan, C.R., and Banerjee, D. Investigating Nano-Fluid and Surfactant Coolant Corrosion on Aluminum: Implications for Thermal System Reliability.", venue: "Workshop on Computational Image Analyses, Texas A&M Microscopy and Imaging Center, College Station, TX, Aug. 6, 2025 · Best Poster Award", url: "" },
+      { year: "2025", text: "Nisar, S.A., and Banerjee, D. Applying Electrical Circuits Principles to Include Dynamics: An RC Circuit Approach to Pipe Flow.", venue: "Eighth Annual Texas A&M Research Computing Symposium, College Station, TX, May 12–14, 2025", url: "" },
+      { year: "2025", text: "Nisar, S.A., Villarreal, K., Arulkumar, R., Jones, B., and Banerjee, D. Investigating Nano-Fluid and Surfactant Coolant Corrosion on Aluminum: Implications for Thermal System Reliability.", venue: "Texas A&M Geothermal Research Opportunities Symposium, College Station, TX, Apr. 28, 2025", url: "" },
     ],
   },
   {
-    group: "Book chapters",
+    group: "Intellectual property",
+    peer: false,
     items: [
-      { year: "", text: "Digital Twin and AI-CFD for the Lungs.", venue: "", url: "" },
-      { year: "", text: "NSF I-Corps and Accel-Corps: lessons from customer discovery.", venue: "", url: "" },
+      { year: "2024", text: "Nisar, S.A., Lee, J., Chavan, C.R., and Banerjee, D. Novel Processes and Composition of Building Materials (e.g., Concrete and HempCrete) and Materials Used for Transportation (e.g., Asphalt) for Improving Thermal Properties, Thermo-Mechanical Properties and Related Material Properties by Adding and/or Mixing with Appropriate Nanoparticles and/or Allied Precursors (for Generating Nanoparticles In-Situ).", venue: "Invention Disclosure No. 6633TEES25, Texas A&M Innovation, Oct. 2024 (ARPA-E funded)", url: "" },
     ],
   },
 ];

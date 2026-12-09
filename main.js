@@ -107,8 +107,8 @@ if (page === "home") {
 
   $("#stats").innerHTML = [
     [PROJECTS.length, "Research projects"],
-    [PUBLICATIONS.reduce((n, g) => n + g.items.length, 0), "Publications & manuscripts"],
-    [TALKS.length, "Conferences & symposia"],
+    [PUBLICATIONS.filter((g) => g.peer).reduce((n, g) => n + g.items.length, 0), "Peer-reviewed papers"],
+    [(PUBLICATIONS.find((g) => g.group === "Posters") || { items: [] }).items.length, "Conference posters"],
   ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
 
   $("#affiliations").innerHTML = AFFILIATIONS.map((g) => `
@@ -174,7 +174,7 @@ if (page === "projects") {
 
 /* ---------- publications ---------- */
 if (page === "publications") {
-  const me = /S\. ?A\. Nisar/g;
+  const me = /Nisar, S\. ?A\.|S\. ?A\. Nisar/g;
   $("#pub-list").innerHTML = PUBLICATIONS.filter((g) => g.items.length).map((g) => `
     <section class="pub-group">
       <h2>${esc(g.group)}</h2>
@@ -190,7 +190,6 @@ if (page === "publications") {
           </li>`).join("")}
       </ol>
     </section>`).join("");
-  $("#talk-list").innerHTML = TALKS.map((t) => `<li>${esc(t)}</li>`).join("");
 }
 
 /* ---------- gallery ---------- */
