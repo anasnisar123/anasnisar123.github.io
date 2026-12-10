@@ -111,7 +111,6 @@ const PROJECTS = [
     highlights: [
       "40 patients (Learn2Reg LungCT + DIR-Lab COPDgene)",
       "Planted stiff regions recovered in every run (mean corr. 0.857)",
-      "≈1,750 core-hours on HPRC; fully reproducible release",
     ],
     stack: ["Python", "NumPy", "FEM", "PINN", "Slurm"],
     links: [],
@@ -160,7 +159,6 @@ const PROJECTS = [
     highlights: [
       "31 CT branches with FSI-derived R and C",
       "Two model variants compared (Poiseuille vs FSI-derived)",
-      "54-page validation report",
     ],
     stack: ["ANSYS Fluent FSI", "Python", "RC networks"],
     links: [],
