@@ -167,19 +167,6 @@ const PROJECTS = [
     image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
-    title: "Impedance Framework for Phase-Resolved Ventilation Heterogeneity",
-    tags: ["CFD", "Digital twin"],
-    summary:
-      "Couples FSI simulations of a symmetric G3–G5 airway with segment-level impedance modelling to quantify how airflow timing and distribution differ between lung regions, the building block of the lung digital twin.",
-    highlights: [
-      "Segment-level resistance & compliance from FSI",
-      "Uncertainty analysis of impedance parameters",
-    ],
-    stack: ["ANSYS Fluent FSI", "Python"],
-    links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
-  },
-  {
     title: "Pendelluft: Physiology, Monitoring and Ventilatory Management",
     tags: ["Review", "Digital twin"],
     summary:
@@ -199,16 +186,6 @@ const PROJECTS = [
       "Electrochemical study showing how silica nanoparticles and the surfactant SDBS cooperate to passivate aluminum in chloride environments, relevant to nanofluid heat-transfer fluids in heat exchangers and solar thermal systems.",
     highlights: ["Electrochemical corrosion testing", "Surface characterization"],
     stack: ["Electrochemistry", "SEM"],
-    links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
-  },
-  {
-    title: "Aortic Compliance (Capacitance) Expression",
-    tags: ["CFD"],
-    summary:
-      "Fluid–structure study of blood flow in the ascending aorta, deriving an expression for vessel capacitance that links flow dynamics to wall compliance.",
-    highlights: ["FSI of the ascending aorta", "Analytical capacitance model"],
-    stack: ["ANSYS FSI", "Analytical modelling"],
     links: [],
     image: "",   // e.g. "assets/figures/my-figure.png"
   },

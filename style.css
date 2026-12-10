@@ -218,7 +218,8 @@ h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.2; }
 }
 .filter:hover { border-color: var(--maroon); color: var(--maroon); }
 .filter.active { background: var(--maroon); border-color: var(--maroon); color: #fff; }
-.project-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.project-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.project-list .project h3 { font-size: 1.12rem; }
 
 /* ---------- publications ---------- */
 .pub-group + .pub-group { margin-top: 56px; }
