@@ -112,7 +112,7 @@ const PROJECTS = [
       "40 patients (Learn2Reg LungCT + DIR-Lab COPDgene)",
       "Planted stiff regions recovered in every run (mean corr. 0.857)",
     ],
-    stack: ["Python", "NumPy", "FEM", "PINN", "Slurm"],
+    stack: ["Python", "NumPy / SciPy", "FEM", "Finite-strain mechanics", "Inverse problems", "PINN", "Image registration", "Slurm / HPC"],
     links: [],
     image: [
       { src: "assets/figures/lung-stiffness-maps.jpg", caption: "Relative stiffness maps: (a) patient-specific surrogate (planted truth, recovered with exact and registered motion, null control); (b) real exhale–inhale CT pair" },
@@ -128,7 +128,7 @@ const PROJECTS = [
       "Fluent FSI training data, Re 500–2000, validated against OpenFOAM",
       "Autodiff vs finite-difference gradient checks",
     ],
-    stack: ["JAX", "TensorFlow", "ANSYS Fluent", "OpenFOAM", "SAC"],
+    stack: ["Python", "JAX", "TensorFlow", "ANSYS Fluent", "OpenFOAM", "ParaView", "Particle tracking", "Soft Actor-Critic (RL)"],
     links: [],
     image: [
       { src: "assets/figures/aerosol-g0g6.webp", caption: "Whole airway G0–G6, trachea to all 64 outlets: tracer particles carried by the steady Fluent RANS flow at 60 L/min, coloured by speed (ParaView)" },
@@ -145,7 +145,7 @@ const PROJECTS = [
       "Reproduction kit for SCUNet++ baseline on HPRC FASTER",
       "Learned curves expose each dataset's labelling rules",
     ],
-    stack: ["PyTorch", "3D U-Net / Swin", "Slurm"],
+    stack: ["Python", "PyTorch", "3D U-Net / Swin", "Medical image segmentation", "CT angiography", "Few-shot adaptation", "Slurm / HPC"],
     links: [],
     image: [
       { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), the vessel map that conditions the model (yellow) and the labelled emboli (red)" },
@@ -160,7 +160,7 @@ const PROJECTS = [
       "31 CT branches with FSI-derived R and C",
       "Two model variants compared (Poiseuille vs FSI-derived)",
     ],
-    stack: ["ANSYS Fluent FSI", "Python", "RC networks"],
+    stack: ["ANSYS Fluent FSI", "Python", "RC networks", "Reduced-order modelling", "CT airway segmentation", "Respiratory mechanics"],
     links: [],
     image: "",   // e.g. "assets/figures/my-figure.png"
   },
@@ -173,7 +173,7 @@ const PROJECTS = [
       "Structured PubMed search, 2020–2026",
       "Mechanistic two-compartment model",
     ],
-    stack: ["Literature review", "Analytical modelling"],
+    stack: ["Systematic literature review", "PubMed search", "Respiratory physiology", "Mechanical ventilation", "Analytical modelling"],
     links: [],
     image: "",   // e.g. "assets/figures/my-figure.png"
   },
@@ -183,7 +183,7 @@ const PROJECTS = [
     summary:
       "Electrochemical study showing how silica nanoparticles and the surfactant SDBS cooperate to passivate aluminum in chloride environments, relevant to nanofluid heat-transfer fluids in heat exchangers and solar thermal systems.",
     highlights: ["Electrochemical corrosion testing", "Surface characterization"],
-    stack: ["Electrochemistry", "SEM"],
+    stack: ["Electrochemistry", "OCP, LSV, CV", "SEM", "TEM", "FIB", "EDS", "Nanofluids"],
     links: [],
     image: "",   // e.g. "assets/figures/my-figure.png"
   },
