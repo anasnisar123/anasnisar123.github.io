@@ -20,7 +20,7 @@ const CONTACT = {
   cv: "assets/cv.pdf",
   github: "https://github.com/anasnisar123",
   location: "Texas, USA",
-  photo: "assets/photos/headshot.jpg",
+  photo: "assets/photos/headshot-studio.jpg",
 };
 
 // Honors & recognition (home page)
