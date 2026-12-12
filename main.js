@@ -15,7 +15,7 @@ const NAV = [
 $("#site-header").innerHTML = `
   <div class="container header-inner">
     <a class="brand" href="index.html">
-      <span class="brand-mark">SN</span>
+      <span class="brand-mark">${CONTACT.photo ? `<img src="${esc(CONTACT.photo.replace(/\.jpg$/, "-sm.jpg"))}" alt="" width="40" height="40">` : "SN"}</span>
       <span class="brand-text"><b>${esc(PROFILE.name)}</b><small>${esc(PROFILE.role)}</small></span>
     </a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -47,7 +47,7 @@ function contactItems() {
     c.email && { k: "email", label: "Email", value: c.email, href: "mailto:" + c.email },
     c.phone && { k: "phone", label: "Phone", value: c.phone, href: "tel:" + c.phone.replace(/[^\d+]/g, "") },
     c.linkedin && { k: "linkedin", label: "LinkedIn", value: "View profile", href: c.linkedin, ext: true },
-    c.scholar && { k: "scholar", label: "Google Scholar", value: "View citations", href: c.scholar, ext: true },
+    c.scholar && { k: "scholar", label: "Google Scholar", value: "View articles", href: c.scholar, ext: true },
     c.cv && { k: "cv", label: "Curriculum Vitae", value: "Download PDF", href: c.cv, ext: true },
     c.github && { k: "github", label: "GitHub", value: c.github.replace(/^https?:\/\/(www\.)?/, ""), href: c.github, ext: true },
   ].filter(Boolean);
