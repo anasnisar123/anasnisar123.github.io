@@ -18,7 +18,7 @@ const CONTACT = {
   linkedin: "https://www.linkedin.com/in/syed-anas-nisar-685967199/",
   scholar: "https://scholar.google.com/citations?hl=en&user=7cS7ImMAAAAJ",
   cv: "assets/cv.pdf",
-  github: "https://github.com/anasnisar123",
+  github: "",
   location: "Texas, USA",
   photo: "assets/photos/headshot-studio.jpg",
 };
