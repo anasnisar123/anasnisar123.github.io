@@ -8,7 +8,7 @@ const PROFILE = {
   role: "Ph.D. Candidate, Dissertation Fellow",
   affiliation: "Texas A&M University · Advisor: Prof. Debjyoti Banerjee",
   tagline:
-    "I build physics-based and AI-driven digital twins of the human lung, from CT-derived tissue stiffness to airflow, aerosol delivery and ventilator management.",
+    "I turn medical images into patient-specific insight. I segment and register CT and 4D CT of the chest, measure regional ventilation and tissue stiffness, and train deep-learning models that find pulmonary emboli, then build these into digital twins of the human lung.",
 };
 
 // Contact section. Leave a value as "" to hide that entry on the site.
@@ -87,22 +87,40 @@ const AFFILIATIONS = [
 ];
 
 const ABOUT = [
-  "I am a mechanical engineer who builds patient-specific computational models of the lungs and cardiovascular system, and turns them into tools that can support decisions at the bedside. My Ph.D. work at Texas A&M develops digital twins that help manage patients on mechanical ventilators.",
-  "My core skill is simulation. I build two-way coupled fluid-structure interaction (FSI) models in ANSYS Fluent and Mechanical, with nonlinear and hyperelastic finite elements for anisotropic soft tissue, and I also work in Abaqus and OpenFOAM. Mesh convergence, verification and validation are part of every model I build, and I reduce high-fidelity results to lumped resistance-compliance (RC) networks and regression-based reduced-order models that run in real time.",
-  "On the data side, I write Python, PyTorch and JAX to build physics-informed neural networks, reinforcement learning agents and 3D segmentation models, and I run large jobs on the Texas A&M HPRC clusters with Slurm. I process DICOM data, register paired CT scans, and reconstruct patient airways in 3D Slicer and SolidWorks.",
-  "I also have hands-on lab experience: electrochemical testing (OCP, LSV, CV), electron microscopy and surface analysis (SEM, TEM, FIB, EDS, XPS), thermocouples and IR thermography. I am a 2026–2027 Texas A&M Dissertation Fellow and, as Entrepreneurial Lead for NSF I-Corps, I interviewed 250 clinicians and stakeholders and won the program's national Pacemaker and Road Warrior Awards.",
+  "I am a Ph.D. candidate at Texas A&M working where medical imaging meets computational modelling. I take CT and 4D CT scans of the chest and turn them into quantitative, patient-specific information: airway trees, lobes and vessels, regional ventilation, lung-tissue stiffness and blood clots.",
+  "My imaging work covers the full pipeline. I process DICOM and NIfTI data; segment airways, lobes and pulmonary vessels with leak-controlled region growing, TotalSegmentator and nnU-Net; and register breathing phases with deformable registration, validated against expert landmarks (1.0 to 1.6 mm error on DIR-Lab 4D CT). From the deformation I measure regional ventilation and recover tissue stiffness with weak-form inverse methods and physics-informed neural networks.",
+  "In deep learning, I train 3D segmentation models in PyTorch for pulmonary embolism on CT pulmonary angiography. I built a 161-scan benchmark across three public datasets, reproduced published models with patient-level validation, and study how differences in annotation protocols bias both training and evaluation. I run this work on the Texas A&M HPRC GPU clusters with Slurm.",
+  "Behind the images sits a strong simulation background: two-way fluid-structure interaction in ANSYS Fluent and Mechanical, hyperelastic FEA, and reduced-order RC networks that turn imaging into real-time digital twins for ventilator management. I also have hands-on lab experience in electron microscopy (SEM, TEM, FIB, EDS) and electrochemistry. I am a 2026–2027 Texas A&M Dissertation Fellow and, as Entrepreneurial Lead for NSF I-Corps, won the program's national Pacemaker and Road Warrior Awards.",
 ];
 
 const SKILLS = [
+  { group: "Medical imaging", items: ["CT, CTPA, 4D CT", "DICOM / NIfTI", "Airway, lobe & vessel segmentation", "Deformable registration", "Landmark (TRE) validation", "Regional ventilation & strain", "3D Slicer", "TotalSegmentator"] },
+  { group: "Machine learning & programming", items: ["Python", "PyTorch", "nnU-Net / 3D U-Net", "JAX", "PINNs", "Reinforcement learning", "scikit-image, nibabel", "MATLAB", "HPC / Slurm"] },
   { group: "Simulation", items: ["ANSYS Fluent", "ANSYS Mechanical", "Abaqus", "OpenFOAM", "Two-way FSI", "Hyperelastic FEA", "Mesh convergence, V&V"] },
   { group: "Reduced-order modeling", items: ["RC networks", "Regression-based ROMs", "Digital twins"] },
-  { group: "Machine learning & programming", items: ["Python", "PyTorch", "JAX", "PINNs", "Reinforcement learning", "3D segmentation", "MATLAB", "HPC / Slurm"] },
-  { group: "Imaging & CAD", items: ["DICOM processing", "CT registration", "3D Slicer", "SolidWorks", "ParaView"] },
-  { group: "Experimental", items: ["OCP, LSV, CV", "SEM, TEM, FIB", "EDS, XPS", "IR thermography"] },
+  { group: "Experimental", items: ["SEM, TEM, FIB", "EDS, XPS", "OCP, LSV, CV", "IR thermography"] },
 ];
 
 // tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
 const PROJECTS = [
+  {
+    title: "VASM: Annotation-Protocol-Aware Pulmonary Embolism Segmentation",
+    tags: ["Imaging", "AI"],
+    summary:
+      "Public pulmonary-embolism CT datasets were labelled under different protocols that depend on vessel anatomy. VASM learns one protocol-free clot map plus a small, interpretable vessel-conditioned observation model per dataset, enabling training on all public scans and few-shot adaptation to new labelling protocols.",
+    highlights: [
+      "161-scan 3D benchmark from three public CTPA datasets (CAD-PE, FUMPE, READ)",
+      "Pooled nnU-Net baseline: test Dice 0.54, lesion sensitivity 0.78",
+      "Reader agreement rises with vessel size (121 lesions, trend p = 1e-9)",
+      "Published SCUNet++ reproduced with patient-level cross-validation",
+    ],
+    stack: ["Python", "PyTorch", "nnU-Net", "3D U-Net / Swin", "TotalSegmentator", "CT pulmonary angiography", "Medical image segmentation", "Few-shot adaptation", "Slurm / HPC"],
+    links: [],
+    image: [
+      { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), the vessel map that conditions the model (yellow) and the labelled emboli (red)" },
+      { src: "assets/figures/pe-annotation-compare.jpg", caption: "Same CT slice, two expert annotations of the same embolus (FUMPE original in red, corrected in green): label disagreement that VASM is built to model" },
+    ],
+  },
   {
     title: "Regional Lung Stiffness from Paired CT",
     tags: ["Imaging", "Inverse mechanics", "AI"],
@@ -116,6 +134,23 @@ const PROJECTS = [
     links: [],
     image: [
       { src: "assets/figures/lung-stiffness-maps.jpg", caption: "Relative stiffness maps: (a) patient-specific surrogate (planted truth, recovered with exact and registered motion, null control); (b) real exhale–inhale CT pair" },
+    ],
+  },
+  {
+    title: "Patient-Specific Lung Digital Twin from 4D CT",
+    tags: ["Imaging", "Digital twin", "CFD"],
+    summary:
+      "Builds a patient's lung model directly from 4D CT. I segment the airway tree and lobes, assign every lung region to the airway that feeds it, register all 10 breathing phases to measure regional ventilation, and fit a whole-lung resistance–compliance model (G0–G23, with FSI-derived airway laws) to the patient's own breathing. Applied to 10 DIR-Lab 4D CT patients.",
+    highlights: [
+      "Deformable registration error 1.0–1.6 mm (landmark TRE) across 10 patients",
+      "Airway trees of 17–41 mL with 6–14 outlet territories per patient",
+      "Regional tidal shares, model vs measured from imaging: Pearson 0.94 (Case 1)",
+    ],
+    stack: ["Python", "4D CT", "Airway segmentation", "Deformable registration", "TotalSegmentator", "scikit-image / nibabel", "RC networks", "ANSYS Fluent FSI"],
+    links: [],
+    image: [
+      { src: "assets/figures/twin-4dct-airways.jpg", caption: "DIR-Lab 4D CT, Case 1: airway tree segmented to generation 7 (left) and the lung territory fed by each airway outlet on a coronal CT slice (right)" },
+      { src: "assets/figures/twin-4dct-ventilation.jpg", caption: "Regional ventilation from registering all 10 breathing phases: volume change per territory, two independent imaging measures, and the model against the measurement" },
     ],
   },
   {
@@ -134,35 +169,6 @@ const PROJECTS = [
       { src: "assets/figures/aerosol-g0g6.webp", caption: "Whole airway G0–G6, trachea to all 64 outlets: tracer particles carried by the steady Fluent RANS flow at 60 L/min, coloured by speed (ParaView)" },
       { src: "assets/figures/aerosol-g3g5.webp", caption: "Lagrangian tracker in the G3–G5 airway: 2,000 particles (10 µm) at Re 1500, coloured by speed; clusters at the carinas are impaction deposits (ParaView)" },
     ],
-  },
-  {
-    title: "VASM: Annotation-Protocol-Aware Pulmonary Embolism Segmentation",
-    tags: ["Imaging", "AI"],
-    summary:
-      "Public pulmonary-embolism CT datasets were labelled under different protocols that depend on vessel anatomy. VASM learns one protocol-free clot map plus a small, interpretable vessel-conditioned observation model per dataset, enabling training on all public scans and few-shot adaptation to new labelling protocols.",
-    highlights: [
-      "162 public CTPA scans (FUMPE, CAD-PE, READ)",
-      "Reproduction kit for SCUNet++ baseline on HPRC FASTER",
-      "Learned curves expose each dataset's labelling rules",
-    ],
-    stack: ["Python", "PyTorch", "3D U-Net / Swin", "Medical image segmentation", "CT angiography", "Few-shot adaptation", "Slurm / HPC"],
-    links: [],
-    image: [
-      { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), the vessel map that conditions the model (yellow) and the labelled emboli (red)" },
-    ],
-  },
-  {
-    title: "Digital Twin of the Human Lung: Whole-Lung RC Model",
-    tags: ["CFD", "Digital twin"],
-    summary:
-      "Patient-specific reduced-order model of the full airway tree (G0–G23) for ventilator management. Resistances and compliances for the CT-derived branches come from FSI simulations; deeper generations use FSI-fitted tube laws. Predicts regional time constants and pendelluft, and is checked against 12 published physiological tests.",
-    highlights: [
-      "31 CT branches with FSI-derived R and C",
-      "Two model variants compared (Poiseuille vs FSI-derived)",
-    ],
-    stack: ["ANSYS Fluent FSI", "Python", "RC networks", "Reduced-order modelling", "CT airway segmentation", "Respiratory mechanics"],
-    links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
   },
   {
     title: "Pendelluft: Physiology, Monitoring and Ventilatory Management",
