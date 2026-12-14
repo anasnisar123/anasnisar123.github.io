@@ -120,6 +120,22 @@ const PROJECTS = [
     ],
   },
   {
+    title: "Deep Learning for Pulmonary Embolism Segmentation on CT",
+    tags: ["Imaging", "AI"],
+    summary:
+      "3D segmentation of pulmonary emboli on CT pulmonary angiography (CTPA). I train and evaluate deep-learning models on public CTPA datasets with patient-level validation, and use automatic lung and vessel segmentation to see where in the pulmonary tree models succeed and where they fail.",
+    highlights: [
+      "3D nnU-Net / U-Net segmentation of emboli on CTPA",
+      "Patient-level cross-validation and multi-dataset testing",
+      "Automatic lung and vessel maps with TotalSegmentator",
+    ],
+    stack: ["Python", "PyTorch", "nnU-Net", "3D U-Net", "TotalSegmentator", "CT pulmonary angiography", "Medical image segmentation", "Slurm / HPC"],
+    links: [],
+    image: [
+      { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (public READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), pulmonary vessels (yellow) and labelled emboli (red)" },
+    ],
+  },
+  {
     title: "Regional Lung Stiffness from Paired CT",
     tags: ["Imaging", "Inverse mechanics", "AI"],
     summary:
@@ -173,9 +189,9 @@ const PROJECTS = [
       "Electrochemical study showing how silica nanoparticles and the surfactant SDBS cooperate to passivate aluminum in chloride environments, relevant to nanofluid heat-transfer fluids in heat exchangers and solar thermal systems.",
     highlights: ["Electrochemical corrosion testing", "Surface characterization"],
     stack: ["Electrochemistry", "OCP, LSV, CV", "SEM", "TEM", "FIB", "EDS", "Nanofluids"],
-    links: [],
+    links: [{ label: "Read the paper", url: "https://doi.org/10.1115/1.4071361" }],
     image: [
-      { src: "assets/figures/corrosion-sem.jpg", caption: "SEM of aluminium after exposure (5,000×): surfactant alone (left) vs. SiO2 nanoparticles + surfactant (right), where a surface film forms" },
+      { src: "assets/figures/corrosion-rate.jpg", caption: "Corrosion rate of aluminium in 0.01 M NaCl: silica nanoparticles alone raise it, while silica + SDBS lowers it below the base fluid (ASME Open Journal of Engineering, 2026)" },
     ],
   },
 ];
