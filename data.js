@@ -101,26 +101,8 @@ const SKILLS = [
   { group: "Experimental", items: ["SEM, TEM, FIB", "EDS, XPS", "OCP, LSV, CV", "IR thermography"] },
 ];
 
-// tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
+// add hidden: true to a project to keep it off the site; tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
 const PROJECTS = [
-  {
-    title: "VASM: Annotation-Protocol-Aware Pulmonary Embolism Segmentation",
-    tags: ["Imaging", "AI"],
-    summary:
-      "Public pulmonary-embolism CT datasets were labelled under different protocols that depend on vessel anatomy. VASM learns one protocol-free clot map plus a small, interpretable vessel-conditioned observation model per dataset, enabling training on all public scans and few-shot adaptation to new labelling protocols.",
-    highlights: [
-      "161-scan 3D benchmark from three public CTPA datasets (CAD-PE, FUMPE, READ)",
-      "Pooled nnU-Net baseline: test Dice 0.54, lesion sensitivity 0.78",
-      "Reader agreement rises with vessel size (121 lesions, trend p = 1e-9)",
-      "Published SCUNet++ reproduced with patient-level cross-validation",
-    ],
-    stack: ["Python", "PyTorch", "nnU-Net", "3D U-Net / Swin", "TotalSegmentator", "CT pulmonary angiography", "Medical image segmentation", "Few-shot adaptation", "Slurm / HPC"],
-    links: [],
-    image: [
-      { src: "assets/figures/pe-ct-vessels.jpg", caption: "CT pulmonary angiogram (READ dataset, CC0): axial, coronal and sagittal views with the lungs (blue), the vessel map that conditions the model (yellow) and the labelled emboli (red)" },
-      { src: "assets/figures/pe-annotation-compare.jpg", caption: "Same CT slice, two expert annotations of the same embolus (FUMPE original in red, corrected in green): label disagreement that VASM is built to model" },
-    ],
-  },
   {
     title: "Regional Lung Stiffness from Paired CT",
     tags: ["Imaging", "Inverse mechanics", "AI"],

@@ -1,3 +1,4 @@
+const SHOWN_PROJECTS = PROJECTS.filter((p) => !p.hidden);
 // Renders the shared header/footer and whichever page sections exist.
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -106,7 +107,7 @@ if (page === "home") {
     </div>`).join("");
 
   $("#stats").innerHTML = [
-    [PROJECTS.length, "Research projects"],
+    [SHOWN_PROJECTS.length, "Research projects"],
     [PUBLICATIONS.filter((g) => g.peer).reduce((n, g) => n + g.items.length, 0), "Peer-reviewed papers"],
     [(PUBLICATIONS.find((g) => g.group === "Posters") || { items: [] }).items.length, "Conference posters"],
   ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join("");
@@ -123,7 +124,7 @@ if (page === "home") {
       </div>
     </div>`).join("");
 
-  $("#featured").innerHTML = PROJECTS.slice(0, 3).map((p, i) => projectCard(p, i, true)).join("");
+  $("#featured").innerHTML = SHOWN_PROJECTS.slice(0, 3).map((p, i) => projectCard(p, i, true)).join("");
 
   $("#contact-grid").innerHTML = contactItems().map((i) => `
     <a class="contact-card" href="${esc(i.href)}" ${i.ext ? 'target="_blank" rel="noopener"' : ""}>
@@ -157,8 +158,8 @@ function projectCard(p, i, compact = false) {
 }
 
 if (page === "projects") {
-  $("#project-list").innerHTML = PROJECTS.map((p, i) => projectCard(p, i)).join("");
-  const tags = ["All", ...new Set(PROJECTS.flatMap((p) => p.tags))];
+  $("#project-list").innerHTML = SHOWN_PROJECTS.map((p, i) => projectCard(p, i)).join("");
+  const tags = ["All", ...new Set(SHOWN_PROJECTS.flatMap((p) => p.tags))];
   $("#filters").innerHTML = tags.map((t, i) => `<button class="filter ${i ? "" : "active"}" aria-pressed="${!i}">${esc(t)}</button>`).join("");
   document.querySelectorAll(".filter").forEach((b) => (b.onclick = () => {
     document.querySelectorAll(".filter").forEach((x) => { x.classList.remove("active"); x.setAttribute("aria-pressed", false); });
