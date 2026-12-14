@@ -125,13 +125,14 @@ h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.2; }
 .logo-card small { color: var(--muted); font-size: .78rem; line-height: 1.3; display: block; margin-top: 4px; }
 
 /* honors */
-.honors { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
+.honors { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .honor { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .honor > div { padding: 24px 26px 26px; }
 .honor-img { width: 100%; aspect-ratio: 800 / 216; object-fit: cover; border-bottom: 1px solid var(--line); }
 .honor-icon { height: 100%; max-height: 120px; min-height: 90px; display: grid; place-items: center; font-size: 2.2rem; color: #fff; background: linear-gradient(135deg, var(--maroon), #2a0000); }
 .honor-org { margin: 0 0 6px; font-size: .78rem; text-transform: uppercase; letter-spacing: 1.2px; color: var(--maroon); font-weight: 600; }
 .honor h3 { margin: 0 0 10px; font-size: 1.35rem; }
+@media (min-width: 961px) { .honor h3 { font-size: clamp(1.05rem, 1.6vw, 1.35rem); } }
 .honor p { margin: 0 0 14px; }
 
 .honor-logo { height: 140px; display: grid; place-items: center; background: var(--bg-alt); border-bottom: 1px solid var(--line); }

@@ -30,7 +30,7 @@ const HONORS = [
     org: "Texas A&M Graduate and Professional School",
     year: "2026",
     text: "Awarded for dissertation research on patient-specific digital twins of the respiratory system that turn high-fidelity simulations into reduced-order models for real-time ventilator decision support.",
-    logo: "assets/logos/tamu.png",
+    logo: "assets/logos/tamu.svg",
     image: "",
     url: "https://grad.tamu.edu/funding/dissertation-fellowships/2026-2027-dissertation-fellowship-awardees.html",
     linkLabel: "Read the announcement",
@@ -72,7 +72,7 @@ const AFFILIATIONS = [
   {
     group: "Education",
     items: [
-      { name: "Texas A&M University", note: "Ph.D., Mechanical Engineering (expected Aug 2027) · M.S., Mechanical Engineering (Dec 2025)", logo: "assets/logos/tamu.png", url: "https://www.tamu.edu" },
+      { name: "Texas A&M University", note: "Ph.D., Mechanical Engineering (expected Aug 2027) · M.S., Mechanical Engineering (Dec 2025)", logo: "assets/logos/tamu.svg", url: "https://www.tamu.edu" },
       { name: "NED University of Engineering & Technology", note: "B.E., Mechanical Engineering (Aug 2023) · Karachi, Pakistan", logo: "assets/logos/ned.png", url: "https://www.neduet.edu.pk" },
     ],
   },
