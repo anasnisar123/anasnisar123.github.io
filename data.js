@@ -8,7 +8,7 @@ const PROFILE = {
   role: "Ph.D. Candidate, Dissertation Fellow",
   affiliation: "Texas A&M University · Advisor: Prof. Debjyoti Banerjee",
   tagline:
-    "I turn medical images into patient-specific insight. I segment and register CT and 4D CT of the chest, measure regional ventilation and tissue stiffness, and train deep-learning models that find pulmonary emboli, then build these into digital twins of the human lung.",
+    "I turn medical images into patient-specific insight. I segment and register CT and 4D CT of the chest, measure regional ventilation and tissue stiffness, and train deep-learning models that read CT scans, then build these into digital twins of the human lung.",
 };
 
 // Contact section. Leave a value as "" to hide that entry on the site.
@@ -88,7 +88,7 @@ const AFFILIATIONS = [
 
 const ABOUT = [
   "I am a Ph.D. candidate at Texas A&M working where medical imaging meets computational modelling. I take CT and 4D CT scans of the chest and turn them into quantitative, patient-specific information: airway trees, lobes and vessels, regional ventilation, lung-tissue stiffness and blood clots.",
-  "My imaging work covers the full pipeline. I process DICOM and NIfTI data; segment airways, lobes and pulmonary vessels with leak-controlled region growing, TotalSegmentator and nnU-Net; and register breathing phases with deformable registration, validated against expert landmarks (1.0 to 1.6 mm error on DIR-Lab 4D CT). From the deformation I measure regional ventilation and recover tissue stiffness with weak-form inverse methods and physics-informed neural networks.",
+  "My imaging work covers the full pipeline. I process DICOM and NIfTI data; segment airways, lobes and pulmonary vessels with leak-controlled region growing, TotalSegmentator and nnU-Net; and register breathing phases with deformable registration, validated against expert landmarks. From the deformation I measure regional ventilation and recover tissue stiffness with weak-form inverse methods and physics-informed neural networks.",
   "In deep learning, I train 3D segmentation models in PyTorch and nnU-Net on CT, including CT pulmonary angiography, and I care about rigorous evaluation: patient-level validation, multi-dataset testing and checking how annotation quality shapes results. I run this work on the Texas A&M HPRC GPU clusters with Slurm.",
   "Behind the images sits a strong simulation background: two-way fluid-structure interaction in ANSYS Fluent and Mechanical, hyperelastic FEA, and reduced-order RC networks that turn imaging into real-time digital twins for ventilator management. I also have hands-on lab experience in electron microscopy (SEM, TEM, FIB, EDS) and electrochemistry. I am a 2026–2027 Texas A&M Dissertation Fellow and, as Entrepreneurial Lead for NSF I-Corps, won the program's national Pacemaker and Road Warrior Awards.",
 ];
@@ -104,35 +104,34 @@ const SKILLS = [
 // add hidden: true to a project to keep it off the site; tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
 const PROJECTS = [
   {
-    title: "Regional Lung Stiffness from Paired CT",
-    tags: ["Imaging", "Inverse mechanics", "AI"],
-    summary:
-      "Recovers a regional stiffness map of the lung from an exhale/inhale CT pair with a finite-strain weak-form inversion, comparing a classical RBF + truncated-SVD solver with a weak-form PINN. Tested on patient-specific synthetic surrogates built from 40 public CT pairs to find the registration accuracy that stiffness maps actually need.",
-    highlights: [
-      "40 patients (Learn2Reg LungCT + DIR-Lab COPDgene)",
-      "Planted stiff regions recovered in every run (mean corr. 0.857)",
-    ],
-    stack: ["Python", "NumPy / SciPy", "FEM", "Finite-strain mechanics", "Inverse problems", "PINN", "Image registration", "Slurm / HPC"],
-    links: [],
-    image: [
-      { src: "assets/figures/lung-stiffness-maps.jpg", caption: "Relative stiffness maps: (a) patient-specific surrogate (planted truth, recovered with exact and registered motion, null control); (b) real exhale–inhale CT pair" },
-    ],
-  },
-  {
     title: "Patient-Specific Lung Digital Twin from 4D CT",
     tags: ["Imaging", "Digital twin", "CFD"],
     summary:
-      "Builds a patient's lung model directly from 4D CT. I segment the airway tree and lobes, assign every lung region to the airway that feeds it, register all 10 breathing phases to measure regional ventilation, and fit a whole-lung resistance–compliance model (G0–G23, with FSI-derived airway laws) to the patient's own breathing. Applied to 10 DIR-Lab 4D CT patients.",
+      "Builds a patient's lung model directly from 4D CT. I segment the airway tree and lobes, assign every lung region to the airway that feeds it, register all breathing phases to measure regional ventilation, and fit a whole-lung resistance–compliance model (G0–G23, with FSI-derived airway laws) to the patient's own breathing.",
     highlights: [
-      "Deformable registration error 1.0–1.6 mm (landmark TRE) across 10 patients",
-      "Airway trees of 17–41 mL with 6–14 outlet territories per patient",
-      "Regional tidal shares, model vs measured from imaging: Pearson 0.94 (Case 1)",
+      "Airway-tree and lobe segmentation from CT",
+      "Deformable registration across all breathing phases",
+      "Regional ventilation measured directly from imaging",
     ],
     stack: ["Python", "4D CT", "Airway segmentation", "Deformable registration", "TotalSegmentator", "scikit-image / nibabel", "RC networks", "ANSYS Fluent FSI"],
     links: [],
     image: [
-      { src: "assets/figures/twin-4dct-airways.jpg", caption: "DIR-Lab 4D CT, Case 1: airway tree segmented to generation 7 (left) and the lung territory fed by each airway outlet on a coronal CT slice (right)" },
-      { src: "assets/figures/twin-4dct-ventilation.jpg", caption: "Regional ventilation from registering all 10 breathing phases: volume change per territory, two independent imaging measures, and the model against the measurement" },
+      { src: "assets/figures/twin-4dct-airways.jpg", caption: "4D CT: airway tree segmented from the scan (left) and the lung territory fed by each airway outlet on a coronal CT slice (right)" },
+    ],
+  },
+  {
+    title: "Regional Lung Stiffness from Paired CT",
+    tags: ["Imaging", "Inverse mechanics", "AI"],
+    summary:
+      "Recovers a regional stiffness map of the lung from an exhale/inhale CT pair with a finite-strain weak-form inversion, comparing a classical RBF + truncated-SVD solver with a weak-form PINN. Tested on patient-specific synthetic surrogates built from 50 patient CT scans to find the registration accuracy that stiffness maps actually need.",
+    highlights: [
+      "50 patient CT scans (healthy, COPD and 4D CT)",
+      "Stiff regions planted in real patient anatomy, then recovered from breathing motion",
+    ],
+    stack: ["Python", "NumPy / SciPy", "FEM", "Finite-strain mechanics", "Inverse problems", "PINN", "Image registration", "Slurm / HPC"],
+    links: [],
+    image: [
+      { src: "assets/figures/lung-stiffness-row.jpg", caption: "Relative lung-tissue stiffness on a coronal CT slice: a planted stiff region and its recovery from breathing motion" },
     ],
   },
   {
@@ -163,7 +162,9 @@ const PROJECTS = [
     ],
     stack: ["Systematic literature review", "PubMed search", "Respiratory physiology", "Mechanical ventilation", "Analytical modelling"],
     links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
+    image: [
+      { src: "assets/figures/pendelluft-concept.jpg", caption: "How pendelluft arises: (A) controlled ventilation, (B) strong spontaneous effort pulling air from aerated into injured lung, (C) bedside detection with electrical impedance tomography" },
+    ],
   },
   {
     title: "Nanofluid Corrosion: Passivation of Aluminum",
@@ -173,7 +174,9 @@ const PROJECTS = [
     highlights: ["Electrochemical corrosion testing", "Surface characterization"],
     stack: ["Electrochemistry", "OCP, LSV, CV", "SEM", "TEM", "FIB", "EDS", "Nanofluids"],
     links: [],
-    image: "",   // e.g. "assets/figures/my-figure.png"
+    image: [
+      { src: "assets/figures/corrosion-sem.jpg", caption: "SEM of aluminium after exposure (5,000×): surfactant alone (left) vs. SiO2 nanoparticles + surfactant (right), where a surface film forms" },
+    ],
   },
 ];
 
