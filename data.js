@@ -183,15 +183,19 @@ const PROJECTS = [
     ],
   },
   {
-    title: "Nanofluid Corrosion: Passivation of Aluminum",
-    tags: ["Experimental", "Materials"],
+    title: "Translating Healthcare Digital Twins from Research to Market",
+    tags: ["Digital twin", "Entrepreneurship"],
     summary:
-      "Electrochemical study showing how silica nanoparticles and the surfactant SDBS cooperate to passivate aluminum in chloride environments, relevant to nanofluid heat-transfer fluids in heat exchangers and solar thermal systems.",
-    highlights: ["Electrochemical corrosion testing", "Surface characterization"],
-    stack: ["Electrochemistry", "OCP, LSV, CV", "SEM", "TEM", "FIB", "EDS", "Nanofluids"],
-    links: [{ label: "Read the paper", url: "https://doi.org/10.1115/1.4071361" }],
+      "A hierarchical, four-stage business model for taking healthcare digital twins from early research and pilots to commercialization and full hospital integration, comparing enterprise and startup platforms through a cardiovascular case study. Building on NSF I-Corps customer discovery, I developed the Innovation Convergence Framework: a roadmap linking vision, value proposition, customer validation, IP, funding, team, clinical validation, regulatory approval and launch.",
+    highlights: [
+      "Four-stage pathway from research to full-scale hospital integration",
+      "Innovation Convergence Framework from NSF I-Corps customer discovery",
+      "End users vs. economic buyers: who adopts and who pays in hospitals",
+    ],
+    stack: ["Business model canvas", "Customer discovery", "Technology readiness levels", "Software as a medical device", "Regulatory strategy", "Market analysis", "NSF I-Corps"],
+    links: [{ label: "Read the paper", url: "https://doi.org/10.1115/1.4064961" }],
     image: [
-      { src: "assets/figures/corrosion-rate.jpg", caption: "Corrosion rate of aluminium in 0.01 M NaCl: silica nanoparticles alone raise it, while silica + SDBS lowers it below the base fluid (ASME Open Journal of Engineering, 2026)" },
+      { src: "assets/figures/innovation-convergence.jpg", caption: "Innovation Convergence Framework: the iterative path from vision and customer validation through IP, funding, proof of concept, clinical validation and regulatory approval to launch and refinement" },
     ],
   },
 ];
