@@ -8,7 +8,7 @@ const PROFILE = {
   role: "Ph.D. Candidate, Dissertation Fellow",
   affiliation: "Texas A&M University · Advisor: Prof. Debjyoti Banerjee",
   tagline:
-    "I turn medical images into patient-specific insight. I segment and register CT and 4D CT of the chest, measure regional ventilation and tissue stiffness, and train deep-learning models that read CT scans, then build these into digital twins of the human lung.",
+    "I turn medical images into patient-specific insight. I segment and register CT and 4D CT of the chest, measure regional ventilation and tissue stiffness, and train deep-learning models that read CT scans. I then build these into digital twins of the human lung.",
 };
 
 // Contact section. Leave a value as "" to hide that entry on the site.
