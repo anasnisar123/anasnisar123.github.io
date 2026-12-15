@@ -186,7 +186,7 @@ const PROJECTS = [
     title: "Translating Healthcare Digital Twins from Research to Market",
     tags: ["Digital twin", "Entrepreneurship"],
     summary:
-      "A hierarchical, four-stage business model for taking healthcare digital twins from early research and pilots to commercialization and full hospital integration, comparing enterprise and startup platforms through a cardiovascular case study. Building on NSF I-Corps customer discovery, I developed the Innovation Convergence Framework: a roadmap linking vision, value proposition, customer validation, IP, funding, team, clinical validation, regulatory approval and launch.",
+      "A four-stage business model for taking healthcare digital twins from research pilots to hospital integration, comparing enterprise and startup platforms in a cardiovascular case study. From NSF I-Corps customer discovery, I developed the Innovation Convergence Framework, a roadmap from vision and validation to regulatory approval and launch.",
     highlights: [
       "Four-stage pathway from research to full-scale hospital integration",
       "Innovation Convergence Framework from NSF I-Corps customer discovery",
