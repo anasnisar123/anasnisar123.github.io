@@ -92,11 +92,13 @@ const ABOUT = [
 ];
 
 const SKILLS = [
-  { group: "Medical imaging", items: ["CT, CTPA, 4D CT", "DICOM / NIfTI", "Airway, lobe & vessel segmentation", "Deformable registration", "Landmark (TRE) validation", "Regional ventilation & strain", "3D Slicer", "TotalSegmentator"] },
-  { group: "Machine learning & programming", items: ["Python", "PyTorch", "nnU-Net / 3D U-Net", "JAX", "PINNs", "Reinforcement learning", "scikit-image, nibabel", "MATLAB", "HPC / Slurm"] },
-  { group: "Simulation", items: ["ANSYS Fluent", "ANSYS Mechanical", "Abaqus", "OpenFOAM", "Two-way FSI", "Hyperelastic FEA", "Mesh convergence, V&V"] },
-  { group: "Reduced-order modeling", items: ["RC networks", "Regression-based ROMs", "Digital twins"] },
-  { group: "Experimental", items: ["SEM, TEM, FIB", "EDS, XPS", "OCP, LSV, CV", "IR thermography"] },
+  { group: "Medical imaging", items: ["CT, CTPA, 4D CT", "DICOM / NIfTI", "Airway, lobe & vessel segmentation", "Deformable registration", "Elastix, ANTs", "Landmark (TRE) validation", "Regional ventilation & strain", "SimpleITK / ITK", "3D Slicer", "TotalSegmentator", "3D visualization (PyVista, VTK)"] },
+  { group: "Machine learning", items: ["PyTorch", "MONAI", "nnU-Net / 3D U-Net", "JAX", "Physics-informed neural networks", "Reinforcement learning (Stable-Baselines3, Gymnasium)", "Patient-level cross-validation", "Differentiable simulation"] },
+  { group: "Programming & computing", items: ["Python", "NumPy, SciPy, pandas", "scikit-image, nibabel", "MATLAB", "HPC / Slurm", "Linux", "Git"] },
+  { group: "Simulation", items: ["ANSYS Fluent", "ANSYS Mechanical", "Abaqus", "OpenFOAM", "SimScale", "CFD", "Two-way FSI", "Hyperelastic FEA", "Anisotropic soft-tissue modeling", "Mesh convergence, V&V", "SolidWorks"] },
+  { group: "Reduced-order modeling", items: ["RC networks", "Lumped-parameter lung models", "Regression-based ROMs", "Neural surrogates", "Inverse problems", "Digital twins"] },
+  { group: "Experimental", items: ["SEM, TEM, FIB", "EDS, XPS", "Electrochemistry (OCP, LSV, CV)", "IR thermography", "Thermocouples"] },
+  { group: "Translation & communication", items: ["NSF I-Corps customer discovery", "Stakeholder interviews", "MVP development", "Technical writing", "Teaching & mentoring"] },
 ];
 
 // add hidden: true to a project to keep it off the site; tags drive the filter buttons; set image to a file in assets/figures/ to show a figure
@@ -224,6 +226,19 @@ const PUBLICATIONS = [
       { year: "2025", text: "Bhattacharya, R., Banerjee, D., and Nisar, S.A. Corrosion Mitigation of Metallic and Alloy Substrates Using Nanofluids Based Coolants.", venue: "ASME 2025 Heat Transfer Summer Conference, Westminster, CO, July 8–10, 2025", url: "https://doi.org/10.1115/HT2025-156914" },
       { year: "2025", text: "Nisar, S.A., and Banerjee, D. Immersion Cooling in Data Centers: A Comprehensive Review of Benefits, Challenges, and Future Directions.", venue: "10th Thermal and Fluids Engineering Conference (TFEC), Washington, DC, Mar. 9–12, 2025, pp. 1513–1533", url: "https://doi.org/10.1615/TFEC2025.hpu.056368" },
       { year: "2025", text: "Nisar, S.A., and Banerjee, D. Applying Electrical Circuit Principles to Fluid Dynamics: An RC Circuit Approach to Pipe Flow.", venue: "10th Thermal and Fluids Engineering Conference (TFEC), Washington, DC, Mar. 9–12, 2025, pp. 775–788", url: "https://doi.org/10.1615/TFEC2025.fnd.056401" },
+    ],
+  },
+  {
+    section: "Posters & Oral Presentations",
+    group: "Oral presentations",
+    peer: false,
+    items: [
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. Simulation of Fluid–Structure Interaction (FSI) in Bifurcated Airways for Estimating Flow Impedances (Capacitance and Resistance) Using Reduced Order Models (ROM).", venue: "ASME 2026 Fluids Engineering Division Summer Meeting, Bellevue, WA, July 26–29, 2026", url: "" },
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. Evaluation of Silica Nanofluids and Surfactant Additives for Enhanced Corrosion Resistance of Aluminum Substrates.", venue: "ASME 2026 Heat Transfer Summer Conference, Bellevue, WA, July 26–29, 2026", url: "" },
+      { year: "2026", text: "Nisar, S.A., and Banerjee, D. Leveraging Fluid-Capacitance-Based Modeling of Airways for Digital Twin Development of Pulmonary Systems.", venue: "11th Thermal and Fluids Engineering Conference (TFEC), Tempe, AZ, Mar. 9–12, 2026", url: "" },
+      { year: "2026", text: "Nisar, S.A., Chavan, C.R., Arulkumar, R., Jones, B., Shafiee, S., and Banerjee, D. Modulation of Corrosion Resistance by Varying the Combination of Nanofluids with Additives (Surfactants).", venue: "11th Thermal and Fluids Engineering Conference (TFEC), Tempe, AZ, Mar. 9–12, 2026", url: "" },
+      { year: "2025", text: "Nisar, S.A., and Banerjee, D. Immersion Cooling in Data Centers: A Comprehensive Review of Benefits, Challenges, and Future Directions.", venue: "10th Thermal and Fluids Engineering Conference (TFEC), Washington, DC, Mar. 9–12, 2025", url: "" },
+      { year: "2025", text: "Nisar, S.A., and Banerjee, D. Applying Electrical Circuit Principles to Fluid Dynamics: An RC Circuit Approach to Pipe Flow.", venue: "10th Thermal and Fluids Engineering Conference (TFEC), Washington, DC, Mar. 9–12, 2025", url: "" },
     ],
   },
   {
