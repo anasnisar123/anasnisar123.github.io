@@ -87,10 +87,8 @@ const AFFILIATIONS = [
 ];
 
 const ABOUT = [
-  "I am a Ph.D. candidate at Texas A&M working where medical imaging meets computational modelling. I take CT and 4D CT scans of the chest and turn them into quantitative, patient-specific information: airway trees, lobes and vessels, regional ventilation, lung-tissue stiffness and blood clots.",
-  "My imaging work covers the full pipeline. I process DICOM and NIfTI data; segment airways, lobes and pulmonary vessels with leak-controlled region growing, TotalSegmentator and nnU-Net; and register breathing phases with deformable registration, validated against expert landmarks. From the deformation I measure regional ventilation and recover tissue stiffness with weak-form inverse methods and physics-informed neural networks.",
-  "In deep learning, I train 3D segmentation models in PyTorch and nnU-Net on CT, including CT pulmonary angiography, and I care about rigorous evaluation: patient-level validation, multi-dataset testing and checking how annotation quality shapes results. I run this work on the Texas A&M HPRC GPU clusters with Slurm.",
-  "Behind the images sits a strong simulation background: two-way fluid-structure interaction in ANSYS Fluent and Mechanical, hyperelastic FEA, and reduced-order RC networks that turn imaging into real-time digital twins for ventilator management. I also have hands-on lab experience in electron microscopy (SEM, TEM, FIB, EDS) and electrochemistry. I am a 2026–2027 Texas A&M Dissertation Fellow and, as Entrepreneurial Lead for NSF I-Corps, won the program's national Pacemaker and Road Warrior Awards.",
+  "I am a Ph.D. candidate at Texas A&M working where medical imaging meets computational modelling. I turn chest CT and 4D CT into patient-specific measurements: airways, lobes and vessels, regional ventilation, tissue stiffness and blood clots.",
+  "I segment and register lung images, train 3D deep-learning models in PyTorch and nnU-Net with patient-level validation, and use my background in fluid-structure interaction and reduced-order modelling to build these into real-time digital twins for ventilator management.",
 ];
 
 const SKILLS = [
@@ -200,10 +198,11 @@ const PROJECTS = [
   },
 ];
 
-// From the CV (Dec 2026). Each group renders as its own heading on the Publications page.
+// From the CV (Dec 2026). section = top heading on the Publications page; each group renders as a sub-heading under it.
 // peer: true groups are counted as peer-reviewed papers on the home page.
 const PUBLICATIONS = [
   {
+    section: "Publications",
     group: "Journal articles",
     peer: true,
     items: [
@@ -214,6 +213,7 @@ const PUBLICATIONS = [
     ],
   },
   {
+    section: "Publications",
     group: "Conference papers",
     peer: true,
     items: [
@@ -227,6 +227,7 @@ const PUBLICATIONS = [
     ],
   },
   {
+    section: "Posters & Oral Presentations",
     group: "Posters",
     peer: false,
     items: [
@@ -239,6 +240,7 @@ const PUBLICATIONS = [
     ],
   },
   {
+    section: "Publications",
     group: "Intellectual property",
     peer: false,
     items: [

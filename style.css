@@ -224,8 +224,10 @@ h1, h2, h3 { font-family: var(--serif); color: var(--ink); line-height: 1.2; }
 .project-list .project h3 { font-size: 1.12rem; }
 
 /* ---------- publications ---------- */
-.pub-group + .pub-group { margin-top: 56px; }
-.pub-group h2 { font-size: 1.6rem; margin: 0 0 8px; padding-bottom: 12px; border-bottom: 2px solid var(--maroon); }
+.pub-section + .pub-section { margin-top: 72px; }
+.pub-section > h2 { font-size: 1.9rem; margin: 0 0 8px; padding-bottom: 12px; border-bottom: 2px solid var(--maroon); }
+.pub-group { margin-top: 32px; }
+.pub-group h3 { font-size: 1.25rem; margin: 0 0 4px; color: var(--maroon); }
 .pubs { list-style: none; padding: 0; margin: 0; }
 .pubs li { display: grid; grid-template-columns: 72px 1fr; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--line); }
 .pub-year { font-weight: 600; color: var(--maroon); }

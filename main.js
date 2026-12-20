@@ -176,9 +176,9 @@ if (page === "projects") {
 /* ---------- publications ---------- */
 if (page === "publications") {
   const me = /Nisar, S\. ?A\.|S\. ?A\. Nisar/g;
-  $("#pub-list").innerHTML = PUBLICATIONS.filter((g) => g.items.length).map((g) => `
-    <section class="pub-group">
-      <h2>${esc(g.group)}</h2>
+  const groupHtml = (g) => `
+    <div class="pub-group">
+      <h3>${esc(g.group)}</h3>
       <ol class="pubs">
         ${g.items.map((p) => `
           <li>
@@ -190,6 +190,13 @@ if (page === "publications") {
             </div>
           </li>`).join("")}
       </ol>
+    </div>`;
+  const groups = PUBLICATIONS.filter((g) => g.items.length);
+  const sections = [...new Set(groups.map((g) => g.section || "Publications"))];
+  $("#pub-list").innerHTML = sections.map((s) => `
+    <section class="pub-section">
+      <h2>${esc(s)}</h2>
+      ${groups.filter((g) => (g.section || "Publications") === s).map(groupHtml).join("")}
     </section>`).join("");
 }
 
