@@ -92,7 +92,7 @@ const ABOUT = [
 ];
 
 const SKILLS = [
-  { group: "Medical imaging", items: ["CT, CTPA, 4D CT", "DICOM / NIfTI", "Airway, lobe & vessel segmentation", "Deformable registration", "Elastix, ANTs", "Landmark (TRE) validation", "Regional ventilation & strain", "SimpleITK / ITK", "3D Slicer", "TotalSegmentator", "3D visualization (PyVista, VTK)"] },
+  { group: "Medical imaging", items: ["CT, CTPA, 4D CT", "DICOM / NIfTI", "Airway, lobe & vessel segmentation", "Deformable registration", "Elastix, ANTs", "Regional ventilation & strain", "SimpleITK / ITK", "3D Slicer", "TotalSegmentator", "3D visualization (PyVista, VTK)"] },
   { group: "Machine learning", items: ["PyTorch", "MONAI", "nnU-Net / 3D U-Net", "JAX", "Physics-informed neural networks", "Reinforcement learning (Stable-Baselines3, Gymnasium)", "Patient-level cross-validation", "Differentiable simulation"] },
   { group: "Programming & computing", items: ["Python", "NumPy, SciPy, pandas", "scikit-image, nibabel", "MATLAB", "HPC / Slurm", "Linux", "Git"] },
   { group: "Simulation", items: ["ANSYS Fluent", "ANSYS Mechanical", "Abaqus", "OpenFOAM", "SimScale", "CFD", "Two-way FSI", "Hyperelastic FEA", "Anisotropic soft-tissue modeling", "Mesh convergence, V&V", "SolidWorks"] },
