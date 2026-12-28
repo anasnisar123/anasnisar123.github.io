@@ -139,22 +139,22 @@ const PROJECTS = [
     title: "Regional Lung Stiffness from Paired CT",
     tags: ["Imaging", "Inverse mechanics", "AI"],
     summary:
-      "Recovers a regional stiffness map of the lung from an exhale/inhale CT pair with a finite-strain weak-form inversion, comparing a classical RBF + truncated-SVD solver with a weak-form PINN. Tested on patient-specific synthetic surrogates built from 50 patient CT scans to find the registration accuracy that stiffness maps actually need.",
+      "Recovers a regional stiffness map of the lung from an exhale/inhale CT pair with a finite-strain weak-form inversion, comparing a classical RBF + truncated-SVD solver with a weak-form neural network. Tested on patient-specific synthetic surrogates built from 50 patient CT scans to find the registration accuracy that stiffness maps actually need.",
     highlights: [
       "50 patient CT scans (healthy, COPD and 4D CT)",
       "Stiff regions planted in real patient anatomy, then recovered from breathing motion",
     ],
-    stack: ["Python", "NumPy / SciPy", "FEM", "Finite-strain mechanics", "Inverse problems", "PINN", "Image registration", "Slurm / HPC"],
+    stack: ["Python", "NumPy / SciPy", "FEM", "Finite-strain mechanics", "Inverse problems", "Image registration", "Slurm / HPC"],
     links: [],
     image: [
       { src: "assets/figures/lung-stiffness-row.jpg", caption: "Relative lung-tissue stiffness on a coronal CT slice: a planted stiff region and its recovery from breathing motion" },
     ],
   },
   {
-    title: "Learn-to-Target: PINN-Accelerated, RL-Optimized Aerosol Delivery",
+    title: "Learn-to-Target: RL-Optimized Aerosol Delivery",
     tags: ["CFD", "AI", "Reinforcement learning"],
     summary:
-      "A differentiable airway model (a PINN flow surrogate plus a JAX particle tracker) for targeting inhaled drugs to specific lung regions. Gradients give deposition sensitivity maps; a Soft Actor-Critic agent learns multi-step breathing waveforms that steer aerosol where it is needed.",
+      "A differentiable airway model (a neural-network flow surrogate plus a JAX particle tracker) for targeting inhaled drugs to specific lung regions. Gradients give deposition sensitivity maps; a Soft Actor-Critic agent learns multi-step breathing waveforms that steer aerosol where it is needed.",
     highlights: [
       "Whole-lung geometry: trachea to generation 6 (64 outlets)",
       "Fluent FSI training data, Re 500–2000, validated against OpenFOAM",
